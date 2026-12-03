@@ -57,3 +57,4 @@ Las páginas públicas se editan en `src/pages/` y se arman con `npm run build` 
 - Las divisiones de la demo (Valorant, LoL, Rocket League, FC 26, Marvel Rivals), los eventos y las noticias son **de ejemplo**: reemplázalos por los reales.
 - Las noticias y los resultados de la Keiser Mini Olympics y de la premiación dicen «Reemplazar con los resultados reales».
 - Importación de los datos del Máster (fase 2): falta un script de importación desde la hoja de cálculo.
+
