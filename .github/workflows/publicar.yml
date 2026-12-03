@@ -1,0 +1,63 @@
+# Publica el sitio en Cloudflare Pages en cada push a main.
+# Requiere el secreto del repositorio CLOUDFLARE_API_TOKEN (permisos: Cloudflare Pages: Editar y D1: Editar).
+name: Publicar en Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: publicar
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      PROYECTO: jaguares-esports
+      D1_NOMBRE: jaguares-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Revisar el token
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Falta el secreto CLOUDFLARE_API_TOKEN en Settings → Secrets and variables → Actions"; exit 1
+          fi
+          ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
+          [ -n "$ID" ] && [ "$ID" != "null" ] || { echo "::error::El token no tiene acceso a ninguna cuenta"; exit 1; }
+          echo "CLOUDFLARE_ACCOUNT_ID=$ID" >> "$GITHUB_ENV"
+
+      - name: Preparar la base D1 y wrangler.toml
+        run: |
+          DB_ID=$(npx wrangler d1 list --json | jq -r --arg n "$D1_NOMBRE" '.[] | select(.name == $n) | .uuid')
+          if [ -z "$DB_ID" ]; then
+            npx wrangler d1 create "$D1_NOMBRE"
+            DB_ID=$(npx wrangler d1 list --json | jq -r --arg n "$D1_NOMBRE" '.[] | select(.name == $n) | .uuid')
+          fi
+          sed -e "s/REEMPLAZAR_CON_EL_ID_DE_D1/$DB_ID/" -e "s/^database_name = .*/database_name = \"$D1_NOMBRE\"/" wrangler.example.toml > wrangler.toml
+          cat wrangler.toml | grep -v '^#'
+
+      - name: Crear el proyecto de Pages (solo la primera vez)
+        run: npx wrangler pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
+
+      - name: Publicar
+        run: npx wrangler pages deploy public --project-name "$PROYECTO" --branch main --commit-dirty=true
+
+      - name: Secreto de sesión (solo la primera vez)
+        run: |
+          if ! npx wrangler pages secret list --project-name "$PROYECTO" 2>/dev/null | grep -q SESSION_SECRET; then
+            openssl rand -hex 32 | npx wrangler pages secret put SESSION_SECRET --project-name "$PROYECTO"
+            npx wrangler pages deploy public --project-name "$PROYECTO" --branch main --commit-dirty=true
+          fi
+
+      - name: Probar el sitio
+        run: |
+          sleep 20
+          curl -sf "https://$PROYECTO.pages.dev/api/public/config"
+          curl -sf "https://$PROYECTO.pages.dev/api/public/home" | jq '{eventos: (.eventos | length), noticias: (.noticias | length), divisiones: (.divisiones | length)}'
