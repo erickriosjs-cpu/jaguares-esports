@@ -1,0 +1,31 @@
+<!--meta {"title":"Eventos · Jaguares E-Sports","desc":"Próximos eventos, torneos y entrenamientos abiertos de Jaguares E-Sports, con preinscripción en línea.","active":"eventos","out":"eventos/index.html"}-->
+<div data-view="lista">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Agenda del club</span>
+      <h1>Próximos eventos</h1>
+      <p>Torneos, noches de juego y actividades abiertas. La preinscripción cierra 48 horas antes y la lista de participantes se publica en ese momento.</p>
+    </div>
+  </section>
+  <section class="section bruma">
+    <div class="wrap">
+      <div class="grid c2" data-render="eventos" data-limit="50" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div></div>
+      <h2 style="margin-top:3rem">Eventos anteriores</h2>
+      <div class="grid c2" data-render="eventos-pasados" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+<div data-view="detalle" hidden>
+  <section class="page-head"><div class="wrap"><span class="eyebrow" data-f="cuando"></span><h1 data-f="titulo"></h1><p data-f="lugar"></p></div></section>
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <article class="articulo">
+        <img class="portada" data-f="imagen" alt="" hidden>
+        <div class="cuerpo" data-f="descripcion"></div>
+        <div data-f="lista"></div>
+        <p><a href="/eventos/">← Volver a eventos</a></p>
+      </article>
+      <aside class="form-card" data-f="preinscripcion"></aside>
+    </div>
+  </section>
+</div>

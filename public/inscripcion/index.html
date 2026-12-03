@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscripción · Jaguares E-Sports</title>
+<meta name="description" content="Inscríbete en Jaguares E-Sports con tu cuenta de la UAM o como miembro externo.">
+<meta name="theme-color" content="#0B1A2A">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inscripción · Jaguares E-Sports">
+<meta property="og:description" content="Inscríbete en Jaguares E-Sports con tu cuenta de la UAM o como miembro externo.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:locale" content="es_NI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Jaguares E-Sports, inicio">
+      <img src="/img/logo-color-240.webp" width="240" height="181" alt="" style="width:auto">
+      <span>Jaguares<small>E-Sports · UAM</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <a href="/">Inicio</a>
+      <a href="/eventos/">Eventos</a>
+      <a href="/noticias/">Noticias</a>
+      <a href="/#divisiones">Divisiones</a>
+      <a href="/app/">Mi cuenta</a>
+      <a class="btn sm" href="/inscripcion/">Únete</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Únete al club</span>
+    <h1>Inscripción</h1>
+    <p>Te toma cinco minutos. Solo pedimos lo que el club necesita, y te decimos para qué sirve cada dato.</p>
+  </div>
+</section>
+<section class="section bruma">
+  <div class="wrap" style="max-width:820px">
+    <form class="form-card" id="form-inscripcion" novalidate>
+      <div id="form-msg" role="status" aria-live="polite"></div>
+
+      <fieldset>
+        <legend>¿Cómo participas?</legend>
+        <div class="tabs-tipo">
+          <label><input type="radio" name="tipo" value="uam" checked> <b>Miembro UAM</b> Estudiante o colaborador con cuenta @uamv.edu.ni. Puedes optar a la convalidación.</label>
+          <label><input type="radio" name="tipo" value="externo"> <b>Miembro externo</b> Participas en divisiones y eventos con tu correo personal.</label>
+        </div>
+        <div data-solo="uam" class="alert small" id="google-box">
+          Los miembros UAM entran con su cuenta institucional de Google. <a href="/api/auth/google?next=/inscripcion/" id="google-link">Verificar mi cuenta @uamv.edu.ni</a> para rellenar tu correo automáticamente.
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tus datos</legend>
+        <div class="row2">
+          <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" autocomplete="name" required><p class="hint">Para identificarte y para los reportes.</p></div>
+          <div class="field"><label for="gamertag">Gamertag</label><input id="gamertag" name="gamertag" type="text" required maxlength="40"><p class="hint">Así te verán en la lista de tu división.</p></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="email">Correo</label><input id="email" name="email" type="email" autocomplete="email" required><p class="hint" data-solo="uam">Institucional (@uamv.edu.ni). Para entrar al sitio y recibir avisos.</p><p class="hint" data-solo="externo" hidden>Personal. Para entrar al sitio y recibir avisos.</p></div>
+          <div class="field"><label for="telefono">Teléfono (WhatsApp)</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required placeholder="8888 8888"><p class="hint">Para que tu capitán te contacte. Se guarda cifrado.</p></div>
+        </div>
+        <div class="row2" data-solo="uam">
+          <div class="field"><label for="cif">CIF</label><input id="cif" name="cif" type="text" inputmode="numeric" maxlength="12"><p class="hint">Tu identificador principal. Se usa para la convalidación.</p></div>
+          <div class="field"><label for="carrera">Carrera</label><input id="carrera" name="carrera" type="text" list="carreras"><p class="hint">Para la convalidación y la estadística del club.</p></div>
+        </div>
+        <div class="field"><label for="cedula">Cédula de identidad</label><input id="cedula" name="cedula" type="text" maxlength="20" placeholder="001-010101-0000A"><p class="hint" data-solo="uam">Se pide una sola vez, para las entradas a eventos. Se guarda cifrada.</p><p class="hint" data-solo="externo" hidden>Es tu identificador en el club. Se guarda cifrada.</p></div>
+        <div class="row2">
+          <div class="field"><label for="edad">Edad</label><input id="edad" name="edad" type="number" min="14" max="80" required></div>
+          <div class="field"><label for="sexo">Sexo</label>
+            <select id="sexo" name="sexo" required><option value="">Elige una opción</option><option value="F">Femenino</option><option value="M">Masculino</option><option value="O">Otro</option><option value="N">Prefiero no decirlo</option></select>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:-.6rem">La edad y el sexo solo se usan en estadísticas agrupadas del club y nunca se muestran por persona.</p>
+        <div data-solo="externo" hidden>
+          <div class="field"><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10"><p class="hint">Al menos 10 caracteres. Te enviaremos un correo para verificar tu cuenta.</p></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Divisiones</legend>
+        <p class="hint" style="margin-top:-.4rem">Elige una o varias. Puedes cambiarlas luego.</p>
+        <div data-render="divisiones-check" class="grid c2" style="gap:.6rem"></div>
+        <div class="field" style="margin-top:1rem"><label for="nivel">Tu nivel</label>
+          <select id="nivel" name="nivel"><option value="casual">Casual: juego por diversión</option><option value="amateur">Club amateur: quiero entrenar y mejorar</option><option value="tier2">Competitivo: busco un equipo Elite</option></select>
+        </div>
+        <div class="field"><label for="discord">Usuario de Discord (opcional)</label><input id="discord" name="discord" type="text" maxlength="40"><p class="hint">Discord es el espacio de organización de cada división.</p></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Privacidad</legend>
+        <div class="privacidad-box" tabindex="0" aria-label="Resumen del aviso de privacidad">
+          <p><b>Aviso de privacidad (resumen).</b> Jaguares E-Sports usa tus datos solo para gestionar tu membresía: identificarte, organizar tu división, registrar tu asistencia y, si eres de la UAM, informar a Vida Estudiantil si alcanzaste el 80% de participación.</p>
+          <p>Tu capitán ve tu nombre, gamertag, teléfono, asistencia y estado. CIF, cédula, correo y carrera solo los ven la directiva y Logística. Tu cédula y tu teléfono se guardan cifrados. Edad y sexo solo se usan agrupados.</p>
+          <p>Cada acceso o cambio sobre tus datos queda registrado. Puedes ver y corregir tus datos o darte de baja desde tu portal. Si te das de baja, conservamos tus datos un año y luego se anonimizan.</p>
+          <p><a href="/privacidad/" target="_blank" rel="noopener">Leer el aviso completo</a></p>
+        </div>
+        <label class="check" style="margin-top:1rem"><input type="checkbox" name="consentimiento" required> <span>Leí el aviso de privacidad y doy mi consentimiento para que el club trate mis datos con estos fines.</span></label>
+        <label class="check"><input type="checkbox" name="fotos"> <span>Autorizo que se publiquen fotos en las que aparezco, en el sitio y en las redes del club. (Opcional)</span></label>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true"><label for="website">No llenar</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div id="turnstile"></div>
+      <button class="btn" type="submit" style="width:100%">Enviar inscripción</button>
+    </form>
+    <datalist id="carreras">
+      <option>Ingeniería en Sistemas de Información</option><option>Ingeniería Industrial</option><option>Ingeniería Civil</option>
+      <option>Administración de Empresas</option><option>Marketing y Publicidad</option><option>Diseño Gráfico</option>
+      <option>Derecho</option><option>Medicina</option><option>Odontología</option><option>Psicología</option>
+      <option>Relaciones Internacionales</option><option>Comunicación y Relaciones Públicas</option><option>Finanzas</option>
+    </datalist>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <img src="/img/logo-blanco-240.webp" width="240" height="181" alt="Jaguares E-Sports">
+      <p>Club de deportes electrónicos de la Universidad Americana (UAM), Managua.</p>
+    </div>
+    <div>
+      <h3>El club</h3>
+      <ul>
+        <li><a href="/eventos/">Próximos eventos</a></li>
+        <li><a href="/noticias/">Noticias y resultados</a></li>
+        <li><a href="/inscripcion/">Inscribirme</a></li>
+        <li><a href="/app/">Portal del miembro</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Información</h3>
+      <ul>
+        <li><a href="/privacidad/">Aviso de privacidad</a></li>
+        <li><a href="/app/#/demo">Recorrido de demostración</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© <span data-year>2026</span> Jaguares E-Sports · UAM</span>
+      <span>Hecho por el equipo de desarrollo estudiantil de Logística</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

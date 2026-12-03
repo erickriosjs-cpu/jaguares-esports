@@ -1,0 +1,19 @@
+{
+  "name": "jaguares-esports",
+  "version": "1.0.0",
+  "description": "Sitio web y sistema de gestión de miembros de Jaguares E-Sports",
+  "scripts": {
+    "build": "node scripts/build-pages.mjs",
+    "dev": "wrangler pages dev",
+    "db:migrar:local": "wrangler d1 migrations apply jaguares-demo --local",
+    "db:demo:local": "node scripts/generar-demo.mjs && wrangler d1 execute jaguares-demo --local --file=seed-demo.sql",
+    "db:migrar": "wrangler d1 migrations apply jaguares-demo --remote",
+    "db:demo": "node scripts/generar-demo.mjs && wrangler d1 execute jaguares-demo --remote --file=seed-demo.sql",
+    "deploy": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.114.17"
+  },
+  "type": "module",
+  "private": true
+}

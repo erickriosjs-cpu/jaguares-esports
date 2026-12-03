@@ -1,0 +1,29 @@
+# Cloudflare Pages · Jaguares E-Sports
+name = "jaguares-esports"
+pages_build_output_dir = "public"
+compatibility_date = "2024-11-01"
+
+# Base D1. Para la demo del 17 de diciembre se usa una base separada, solo con datos ficticios.
+# Crea la base con:  npx wrangler d1 create jaguares-demo   y pega aquí el database_id que te devuelve.
+[[d1_databases]]
+binding = "DB"
+database_name = "jaguares-demo"
+database_id = "REEMPLAZAR_CON_EL_ID_DE_D1"
+migrations_dir = "migrations"
+
+[vars]
+# "true": modo demostración (datos ficticios, solo lectura, selector de perfiles).
+# Para el sitio real: "false" y otra base D1 (jaguares-prod).
+DEMO_MODE = "true"
+
+# Secretos (configúralos en el panel de Cloudflare Pages → Settings → Variables and Secrets, o con `wrangler pages secret put`):
+#   ENC_KEY               clave AES de 32 bytes en base64 para cifrar cédula y teléfono  (openssl rand -base64 32)
+#   SESSION_SECRET        texto aleatorio largo                                          (openssl rand -hex 32)
+#   GOOGLE_CLIENT_ID      OAuth de Google Workspace para @uamv.edu.ni
+#   GOOGLE_CLIENT_SECRET
+#   TURNSTILE_SITEKEY     protección contra envíos automáticos (Cloudflare Turnstile)
+#   TURNSTILE_SECRET
+#   RESEND_API_KEY        envío de avisos por correo (opcional)
+#   CORREO_REMITENTE      p. ej. "Jaguares E-Sports <avisos@tu-dominio>"
+#   CRON_KEY              clave que usa el Worker de avisos diarios
+#   DEMO_RESET_KEY        clave para regenerar los datos de la demo
