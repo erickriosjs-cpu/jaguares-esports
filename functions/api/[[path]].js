@@ -8,6 +8,7 @@ import { cargarTodo, cargarExtras, cargarConfig, semestreActual } from "../_lib/
 import { estadoDe, participacion, convalidacion, historial, bienvenidaDe, indicadores, indexar, ESTADOS, TIPOS, CATEGORIAS, CONFIG_BASE } from "../_lib/logica.js";
 import { generarDemo, TABLAS_DEMO, PERFILES_DEMO } from "../_lib/demo.js";
 import { enviarCorreo } from "../_lib/correo.js";
+import { ESQUEMA } from "../_lib/esquema.js";
 
 const rutas = [];
 const ruta = (metodo, patron, fn) => {
@@ -846,6 +847,24 @@ ruta("POST", "cron/avisos", async ({ env, request }) => {
   return json({ ok: true, enviados });
 });
 
+// Instalación automática: en modo demostración, si la base D1 está vacía se crean las tablas y los datos ficticios
+let instalada = false;
+async function instalarSiHaceFalta(env) {
+  if (instalada || !esDemo(env)) return;
+  const t = await first(env.DB, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'configuracion'");
+  if (!t) {
+    // Separa las sentencias (los triggers llevan ; dentro de BEGIN … END)
+    const stmts = ESQUEMA.replace(/--.*$/gm, "").split(/;\s*(?=CREATE|$)/).map((x) => x.trim()).filter(Boolean).map((x) => (x.endsWith("END") ? x + ";" : x));
+    for (const s of stmts) await env.DB.prepare(s).run();
+  }
+  const n = await first(env.DB, "SELECT COUNT(*) AS n FROM configuracion");
+  if (!n.n) {
+    const datos = generarDemo(new Date());
+    for (let i = 0; i < datos.length; i += 40) await env.DB.batch(datos.slice(i, i + 40).map((s) => env.DB.prepare(s)));
+  }
+  instalada = true;
+}
+
 // ======================= Despachador =======================
 export async function onRequest(context) {
   const { request, env } = context;
@@ -854,6 +873,7 @@ export async function onRequest(context) {
   const ip = request.headers.get("cf-connecting-ip");
   try {
     if (!env.DB) throw new HttpError(500, "Falta la base de datos D1 (binding DB).");
+    await instalarSiHaceFalta(env).catch((e) => console.error("instalación", e));
     // Protección CSRF básica: las escrituras deben venir del mismo sitio
     if (request.method !== "GET" && request.method !== "HEAD") {
       const origin = request.headers.get("origin");

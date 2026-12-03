@@ -102,3 +102,8 @@ for (const file of readdirSync(src)) {
   writeFileSync(dest, out);
   console.log("→", dest.replace(root + "/", ""));
 }
+
+// El esquema de la base también se empaqueta para la instalación automática de la demo
+const esquema = readFileSync(join(root, "migrations", "0001_esquema.sql"), "utf8");
+writeFileSync(join(root, "functions", "_lib", "esquema.js"), `// Generado por scripts/build-pages.mjs a partir de migrations/0001_esquema.sql\nexport const ESQUEMA = ${JSON.stringify(esquema)};\n`);
+console.log("→ functions/_lib/esquema.js");

@@ -27,20 +27,18 @@ Todo corre en **Cloudflare Pages**: páginas estáticas en `public/`, API en `fu
 
 **Modo demostración** (`DEMO_MODE = "true"`): selector de perfiles, recorrido de 5 pasos de la sección 12, datos ficticios con fechas alrededor del día en que se cargan, y nada se guarda.
 
-## Publicar en Cloudflare Pages
+## Publicar en Cloudflare Pages (conectado a GitHub)
 
-```bash
-npm install
-npx wrangler login
-npx wrangler d1 create jaguares-demo          # copia el database_id en wrangler.toml
-npm run db:migrar                              # crea las tablas
-npm run db:demo                                # carga los datos ficticios de hoy
-npx wrangler pages project create jaguares-esports --production-branch main
-npm run deploy
-```
+1. En Cloudflare: **Storage & Databases → D1 → Create database**, con el nombre `jaguares-demo`.
+2. **Workers & Pages → Create → Pages → Connect to Git**, y elige el repositorio `jaguares-esports`.
+   - Framework preset: *None* · Build command: *(vacío)* · Build output directory: `public`
+3. En el proyecto de Pages → **Settings → Bindings → Add → D1 database**: nombre de variable `DB`, base `jaguares-demo`.
+4. En **Settings → Variables and Secrets** agrega `DEMO_MODE` = `true` y un secreto `SESSION_SECRET` (cualquier texto largo y aleatorio).
+5. **Deployments → Retry deployment** para que tome la base. La primera visita crea las tablas y carga los datos ficticios sola.
 
-Después, en el panel de Pages → Settings → Variables and Secrets, agrega `SESSION_SECRET` y `DEMO_RESET_KEY` (y el resto de secretos de `wrangler.toml` cuando se active el sitio real).
-**Antes del 17 de diciembre**, vuelve a correr `npm run db:demo` (o el botón «Regenerar datos de la demo» en Logística) para que las fechas queden al día. El QR del jurado debe apuntar a `https://<tu-proyecto>.pages.dev/app/#/demo`.
+Cada `git push` a `main` se publica automáticamente. **Antes del 17 de diciembre**, entra como Logística en la demo y usa «Regenerar datos de la demo» para que las fechas queden al día. El QR del jurado debe apuntar a `https://<tu-proyecto>.pages.dev/app/#/demo`.
+
+`wrangler.example.toml` es solo para desarrollo local (cópialo como `wrangler.toml`); en producción los bindings se configuran en el panel.
 
 ### Sitio real (después de la demo)
 1. `npx wrangler d1 create jaguares-prod` y un segundo proyecto de Pages (o un entorno de producción) con `DEMO_MODE = "false"` y esa base.
@@ -51,7 +49,7 @@ Después, en el panel de Pages → Settings → Variables and Secrets, agrega `S
 
 ## Desarrollo local
 ```bash
-npm install && npm run db:migrar:local && npm run db:demo:local && npm run dev   # http://localhost:8788
+cp wrangler.example.toml wrangler.toml && npm install && npm run db:migrar:local && npm run db:demo:local && npm run dev   # http://localhost:8788
 ```
 Las páginas públicas se editan en `src/pages/` y se arman con `npm run build` (encabezado y pie compartidos).
 
