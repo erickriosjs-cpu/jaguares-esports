@@ -133,7 +133,7 @@
       if (c.acordes) {
         cuerpo = '<pre class="acordes">' + pintarAcordes(c.acordes.texto) + '</pre>';
         fuente = 'Acordes tal como aparecen en <a href="' + esc(c.acordes.url) + '" target="_blank" rel="noopener nofollow">' +
-          esc(c.acordes.fuente) + ' · «' + esc(c.acordes.titulo_fuente) + '»</a>. La versión de la fuente puede variar un poco de la letra del folleto.';
+          esc(c.acordes.fuente) + ' · «' + esc(c.acordes.titulo_fuente) + '»</a>. El coro se escribe completo cada vez que se canta, con los mismos acordes de la fuente. La letra de la fuente puede variar un poco de la del folleto.';
       } else {
         cuerpo = '<p class="sin-acordes">Todavía no encontramos los acordes de este canto en una fuente confiable de internet, así que preferimos no inventarlos. Podés cantarlo con la letra.</p>' + pintarLetra(c);
       }
