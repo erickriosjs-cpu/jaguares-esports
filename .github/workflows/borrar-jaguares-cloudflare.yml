@@ -1,0 +1,41 @@
+# Tarea única aprobada por el usuario (6 dic 2026): borrar de Cloudflare el proyecto Pages
+# "jaguares-esports" y la base D1 "jaguares-demo" para liberar espacio. El código queda en GitHub.
+name: Borrar Jaguares de Cloudflare (una vez)
+
+on:
+  push:
+    branches: [claude/project-thread-uj5se7]
+    paths: ['.github/workflows/borrar-jaguares-cloudflare.yml']
+
+jobs:
+  borrar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Estado antes
+        run: |
+          npx --yes wrangler@4 pages project list || true
+          npx --yes wrangler@4 d1 list
+      - name: Borrar el proyecto de Pages jaguares-esports
+        run: |
+          if npx --yes wrangler@4 pages project list | grep -q "jaguares-esports"; then
+            npx --yes wrangler@4 pages project delete jaguares-esports --yes
+          else
+            echo "No existe el proyecto jaguares-esports"
+          fi
+      - name: Borrar la base D1 jaguares-demo
+        run: |
+          if npx --yes wrangler@4 d1 list --json | jq -e '.[] | select(.name == "jaguares-demo")' >/dev/null; then
+            npx --yes wrangler@4 d1 delete jaguares-demo --skip-confirmation
+          else
+            echo "No existe la base jaguares-demo"
+          fi
+      - name: Estado después
+        run: |
+          npx --yes wrangler@4 pages project list || true
+          npx --yes wrangler@4 d1 list
