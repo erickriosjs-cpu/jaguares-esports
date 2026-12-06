@@ -172,7 +172,7 @@ dialog#visor img{max-width:min(1400px,96vw);max-height:90vh;border-radius:10px;b
 .proy-cab h3{font-size:1.2rem;font-weight:700;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.01em}
 .proy-cab p{margin:0;color:#cfe5df;font-size:.92rem;max-width:42ch}
 .etiq{display:inline-block;background:#f3efe4;color:var(--navy);font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
-.proy-logo{width:auto;max-width:150px;max-height:120px;flex:none;object-fit:contain}
+.proy-logo{width:auto;max-width:150px;max-height:120px;flex:none;object-fit:contain;border-radius:8px}
 .proy-img{display:grid;grid-template-columns:1fr;gap:6px;background:#f3efe4;padding:10px;flex:1}
 .doble .proy-img{grid-template-columns:repeat(2,minmax(0,1fr))}
 .proy-img button{all:unset;cursor:zoom-in;display:block;border-radius:8px;overflow:hidden}
