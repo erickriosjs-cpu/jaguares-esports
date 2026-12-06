@@ -1,4 +1,4 @@
-# Lo completa el flujo de publicación (.github/workflows/publicar-novenario.yml).
+# Lo completa el flujo de publicación (.github/workflows/publicar-novenario.yml). Base D1 propia: novenario-estadisticas.
 name = "novenario-purisima"
 pages_build_output_dir = "../novenario-purisima"
 compatibility_date = "2026-11-01"
