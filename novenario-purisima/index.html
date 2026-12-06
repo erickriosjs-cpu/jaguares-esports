@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novenario a La Purísima · Cantos, acordes y novena</title>
+<meta name="description" content="Novenario digital de la Inmaculada Concepción de María: letras de los cantos a La Purísima con buscador, acordes de guitarra y la novena completa.">
+<meta name="theme-color" content="#0e2a52">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Novenario a La Purísima">
+<meta property="og:description" content="Letras de los cantos a la Virgen, acordes para guitarra y la novena de la Inmaculada Concepción.">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="cabecera">
+  <div class="cabecera-in">
+    <a class="marca" href="#cantos" aria-label="Inicio">
+      <img src="img/purisima.webp" alt="" width="36" height="53">
+      <span><b>Novenario</b><small>a La Purísima</small></span>
+    </a>
+    <div class="letra-tam" role="group" aria-label="Tamaño de letra">
+      <button type="button" data-tam="-1" aria-label="Letra más pequeña">A−</button>
+      <button type="button" data-tam="1" aria-label="Letra más grande">A+</button>
+    </div>
+  </div>
+  <nav class="pestanas" aria-label="Secciones">
+    <a href="#cantos" data-seccion="cantos">Cantos</a>
+    <a href="#acordes" data-seccion="acordes">Acordes</a>
+    <a href="#novena" data-seccion="novena">Novena</a>
+  </nav>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+  <!-- CANTOS / ACORDES: lista con buscador -->
+  <section id="v-lista" class="vista" hidden>
+    <div class="intro" id="intro-cantos">
+      <img src="img/purisima.webp" alt="La Inmaculada Concepción" width="286" height="423">
+      <div>
+        <p class="grito">¿Quién causa tanta alegría?</p>
+        <p class="respuesta">¡La Concepción de María!</p>
+      </div>
+    </div>
+    <h1 class="titulo-lista" id="titulo-lista">Cantos a La Purísima</h1>
+    <p class="ayuda" id="ayuda-lista"></p>
+    <div class="buscador">
+      <label for="buscar" class="sr">Buscar canto</label>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg>
+      <input id="buscar" type="search" placeholder="Escribí una palabra: «azucena», «pastora», «Lourdes»…" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="limpiar" aria-label="Borrar búsqueda" hidden>×</button>
+    </div>
+    <p class="conteo" id="conteo" aria-live="polite"></p>
+    <ol class="lista" id="lista"></ol>
+  </section>
+
+  <!-- DETALLE DE CANTO -->
+  <article id="v-canto" class="vista" hidden>
+    <a class="volver" id="volver" href="#cantos">← Todos los cantos</a>
+    <h1 id="canto-titulo"></h1>
+    <p class="nota" id="canto-nota"></p>
+    <div class="cambio" id="canto-cambio"></div>
+    <div id="canto-cuerpo"></div>
+    <div class="fuente" id="canto-fuente"></div>
+    <nav class="sigant" id="canto-nav" aria-label="Otro canto"></nav>
+  </article>
+
+  <!-- NOVENA -->
+  <section id="v-novena" class="vista" hidden>
+    <h1>Novena a la Inmaculada Concepción</h1>
+    <p class="ayuda">Del 29 de noviembre al 7 de diciembre, para preparar la fiesta del 8 de diciembre. Elegí el día:</p>
+    <div class="dias" id="dias" role="tablist" aria-label="Día de la novena"></div>
+
+    <div class="rezo" id="rezo"></div>
+
+    <h2 class="sub">Oraciones de la novena</h2>
+    <details class="plegable">
+      <summary>El Santo Rosario</summary>
+      <p class="rubrica">Se reza después de la Consideración de cada día. Después de enunciar cada misterio se reza un Padre Nuestro, diez Avemarías y un Gloria al Padre, meditando el misterio.</p>
+      <h3>Misterios gozosos <small>(lunes y sábados)</small></h3>
+      <ol><li>La Encarnación del Hijo de Dios.</li><li>La Visita de la Virgen María a Santa Isabel.</li><li>El Nacimiento de Jesucristo en Belén.</li><li>La Presentación de Jesús en el Templo.</li><li>El Niño Jesús perdido y hallado en el Templo.</li></ol>
+      <h3>Misterios dolorosos <small>(martes y viernes)</small></h3>
+      <ol><li>La Oración de Jesús en el Huerto de los Olivos.</li><li>Los Azotes del Señor atado a la columna.</li><li>La Coronación de espinas de Nuestro Señor Jesucristo.</li><li>Jesús con la Cruz camino hacia el Calvario.</li><li>La Crucifixión y Muerte de Jesús.</li></ol>
+      <h3>Misterios luminosos <small>(jueves)</small></h3>
+      <ol><li>El Bautismo de Jesús en el Jordán.</li><li>Las Bodas de Caná.</li><li>El anuncio del Reino de Dios.</li><li>La Transfiguración en el Monte Tabor.</li><li>La Institución de la Eucaristía y el discurso del Pan de Vida.</li></ol>
+      <h3>Misterios gloriosos <small>(miércoles y domingos)</small></h3>
+      <ol><li>La Resurrección de Nuestro Señor Jesucristo.</li><li>La Ascensión de Nuestro Señor Jesucristo.</li><li>La Venida del Espíritu Santo.</li><li>La Asunción de la Virgen en cuerpo y alma al cielo.</li><li>La Coronación de la Virgen como Reina de todo lo creado.</li></ol>
+    </details>
+
+    <details class="plegable">
+      <summary>Letanías</summary>
+      <p class="rubrica">Se pueden rezar después del Rosario.</p>
+      <ul class="letania">
+        <li>Señor, ten piedad de nosotros.</li><li>Cristo, ten piedad de nosotros.</li><li>Señor, ten piedad de nosotros.</li><li>Cristo, óyenos.</li><li>Cristo, escúchanos.</li>
+        <li>Dios Padre Celestial, <i>ten piedad de nosotros.</i></li><li>Dios Hijo, Redentor del Mundo, <i>ten piedad de nosotros.</i></li><li>Dios Espíritu Santo, <i>ten piedad de nosotros.</i></li><li>Trinidad Santa, un solo Dios, <i>ten piedad de nosotros.</i></li>
+      </ul>
+      <p class="rubrica">A cada invocación se responde: <b>ruega por nosotros.</b></p>
+      <ul class="letania col">
+        <li>Santa María</li><li>Santa Madre de Dios</li><li>Santa Virgen de las vírgenes</li><li>Madre de Jesucristo</li><li>Madre de la Divina Gracia</li><li>Madre Purísima</li><li>Madre Castísima</li><li>Madre Virginal</li><li>Madre sin corrupción</li><li>Madre Inmaculada</li><li>Madre amable</li><li>Madre admirable</li><li>Madre del Buen Consejo</li><li>Madre del Creador</li><li>Madre del Salvador</li><li>Madre de la Iglesia</li><li>Virgen prudentísima</li><li>Virgen digna de veneración</li><li>Virgen digna de alabanza</li><li>Virgen poderosa</li><li>Virgen clementísima</li><li>Virgen fiel</li><li>Espejo de justicia</li><li>Trono de la sabiduría</li><li>Causa de nuestra alegría</li><li>Vaso espiritual</li><li>Vaso honorable</li><li>Vaso insigne de devoción</li><li>Rosa mística</li><li>Torre de David</li><li>Torre de marfil</li><li>Casa de oro</li><li>Arca de la Alianza</li><li>Puerta del Cielo</li><li>Estrella de la mañana</li><li>Salud de los enfermos</li><li>Refugio de los pecadores</li><li>Consuelo de los afligidos</li><li>Auxiliadora de los cristianos</li><li>Reina de los Ángeles</li><li>Reina de los Patriarcas</li><li>Reina de los Profetas</li><li>Reina de los Apóstoles</li><li>Reina de los Mártires</li><li>Reina de los Justos</li><li>Reina de las Vírgenes</li><li>Reina de todos los Santos</li><li>Reina concebida sin pecado original</li><li>Reina asunta al Cielo</li><li>Reina del Santísimo Rosario</li><li>Reina de la Paz</li><li>Reina de Nicaragua</li>
+      </ul>
+      <h3>Oración</h3>
+      <p>Bajo tu amparo nos acogemos, Santa Madre de Dios, no desprecies nuestras súplicas en las necesidades, antes bien líbranos de todo peligro, oh Virgen gloriosa y bendita.</p>
+    </details>
+
+    <details class="plegable">
+      <summary>Oración a la Virgen Santísima <small>(último día)</small></summary>
+      <p class="rubrica">Se hace al terminar el último día de la novena.</p>
+      <p>Oh Señora y Madre Nuestra, al terminar el rezo de esta Novena a tu Inmaculada Concepción, consagramos hoy nuestra familia y nuestro hogar. Ya que somos tuyos, Madre de Bondad, guárdanos y defiéndenos de toda adversidad y pecado. Reina en nuestra casa y en toda Nicaragua, oh Clementísima, oh Piadosa, oh Dulce Virgen María. Amén.</p>
+      <p class="rubrica">Se puede rezar también la siguiente oración:</p>
+      <p>Acordaos, oh piadosísima Virgen María, que jamás se ha oído decir que ninguno de los que han acudido a tu protección, implorando tu asistencia y tu socorro, haya sido abandonado por Vos. Animado con esta confianza, a Vos también acudo, Virgen de las Vírgenes, y aunque gimiendo bajo el peso de mis pecados, me atrevo a presentarme ante Vos.</p>
+      <p>No desoigas, Madre de Dios, mis súplicas, antes bien, inclina hacia ellas tus oídos y atiéndelas favorablemente. Amén.</p>
+    </details>
+
+    <details class="plegable">
+      <summary>Bendita sea tu pureza</summary>
+      <p class="verso">Bendita sea tu pureza<br>y eternamente lo sea,<br>pues todo un Dios se recrea<br>en tan graciosa belleza.<br>A ti, celestial Princesa,<br>Virgen Sagrada María,<br>te ofrezco desde este día<br>alma, vida y corazón.<br>Mírame con compasión,<br>no me dejes, Madre mía.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="pie">
+  <p class="grito-pie">¡Viva la Concepción de María!</p>
+  <p>© <span id="anio">2026</span> <a href="https://cognitivanicaragua.com/" rel="noopener" target="_blank">Cognitiva Nicaragua</a>. Todos los derechos reservados.</p>
+  <p class="creditos">Acordes tomados de <a href="https://acordesweb.com/artista/cantos-marianos" rel="noopener nofollow" target="_blank">AcordesWeb</a>; cada canto enlaza a su fuente. Imagen: <i>La Inmaculada</i>, Bartolomé Esteban Murillo.</p>
+</footer>
+
+<template id="t-oraciones-fijas">
+  <section class="paso"><h3><span>1</span> Inicio</h3>
+    <p class="rubrica">Se empieza cada día de la novena diciendo:</p>
+    <p>Por la señal de la Santa Cruz… Señor mío Jesucristo…</p>
+    <p class="destacado">Para dar luz inmortal, siendo Vos alba del día, sois concebida, María, sin pecado original.</p>
+  </section>
+  <section class="paso"><h3><span>2</span> Oración para todos los días</h3>
+    <p>¡Oh Reina Purísima de los ángeles y de los hombres! Mil gracias y alabanzas te damos porque a las puertas de la vida hallaste la dracma preciosa que perdimos todos en nuestro primer principio, hallando la gracia que te salió al encuentro y a la Divinidad que te esperaba en los umbrales de la naturaleza, tomando tus potencias en el primer instante de su ser, al nobilísimo objeto que las estrenó porque se creaban solo para Él. Te rogamos, Purísima Señora, que, pues no hubo en tu Purísima Concepción ser sin conocer a Dios, ni conocimiento sin amor, ni amor sin merecimiento, nos concedas conocer a nuestro buen Padre Dios para que, conociéndole, le amemos; amándole, le poseamos; y poseyéndole, le gocemos por toda la eternidad. Amén.</p>
+  </section>
+</template>
+
+<template id="t-tres-avemarias">
+  <section class="paso"><h3><span>6</span> Rosario, Petición y Tres Avemarías</h3>
+    <p class="rubrica">Aquí se puede rezar el <a href="#rosario" data-abrir="0">Santo Rosario</a>, se canta la <a href="#canto-peticion">Petición</a> y se rezan o cantan las Tres Avemarías:</p>
+    <p>Oh Señora mía, Santa María, así como Dios Padre por su omnipotencia te hizo potentísima, así te suplico que me asistas en mi muerte expeliendo y quitando todo lo que me fuera contrario. <b>Dios te salve, María…</b></p>
+    <p>Oh Señora mía, Santa María, así como tu Hijo Santísimo se dignó darte tanta claridad y conocimiento, de suerte que alumbras al cielo con tus luces, así yo te suplico que en la hora de mi muerte alumbres e ilumines mi alma con el verdadero conocimiento de la fe, corroborándola de suerte que no la manche alguna ignorancia o error. <b>Dios te salve, María…</b></p>
+    <p>Oh Señora mía, Santa María, así como el Espíritu Santo, con su amor, a Ti se infundió totalmente, así te suplico que te dignes darme para la hora de mi muerte la dulcedumbre del amor divino, con la cual toda cosa amarga me sea suavísima. <b>Dios te salve, María…</b></p>
+  </section>
+</template>
+
+<template id="t-oracion-final">
+  <section class="paso"><h3><span>9</span> Oración final</h3>
+    <p>Bendita y alabada sea la sacrosanta e individua Trinidad de nuestro gran Dios y Señor, Padre, Hijo y Espíritu Santo, tres Personas distintas y un solo Dios verdadero; en quien creemos, a quien amamos, de quien esperamos el perdón de nuestras culpas y la salvación eterna por su infinita misericordia; bendita sea porque creó a Nuestra Señora, la siempre Virgen María, exenta, pura y limpia de toda culpa original, en el primer instante de su ser natural. Amén. Jesús, María y José.</p>
+  </section>
+</template>
+
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

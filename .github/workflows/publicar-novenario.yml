@@ -1,0 +1,29 @@
+# Publica el Novenario a La Purísima (carpeta novenario-purisima/) en Cloudflare Pages.
+name: Publicar Novenario La Purísima
+
+# Pendiente: el disparador por push se activa cuando el usuario elija la dirección .pages.dev.
+on:
+  workflow_dispatch:
+
+concurrency: publicar-novenario
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+      PROYECTO: __PROYECTO__
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Crear el proyecto de Pages (solo la primera vez)
+        run: npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
+      - name: Publicar
+        run: npx --yes wrangler@4 pages deploy novenario-purisima --project-name "$PROYECTO" --branch main --commit-dirty=true
+      - name: Probar el sitio
+        run: |
+          sleep 20
+          curl -sf "https://$PROYECTO.pages.dev/" | grep -o "<title>.*</title>"
