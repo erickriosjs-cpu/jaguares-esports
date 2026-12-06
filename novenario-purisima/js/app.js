@@ -35,6 +35,19 @@
     return c.letra.split('\n').filter(function (l) { return l.trim() && !/^\[.*\]$/.test(l.trim()); });
   }
 
+  /* ---------- conteo de visitas (sin datos personales) ---------- */
+  var vid = '';
+  try { vid = localStorage.getItem('vid') || ''; if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('vid', vid); } } catch (e) {}
+  function contar(t, c) {
+    if (!/\.pages\.dev$|novenario/.test(location.hostname)) return;
+    var cuerpo = JSON.stringify({ t: t, c: c || '', vid: vid });
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/v', new Blob([cuerpo], { type: 'text/plain' }));
+      else fetch('/api/v', { method: 'POST', body: cuerpo, keepalive: true });
+    } catch (e) {}
+  }
+  var ultimo = '';
+
   /* ---------- tamaño de letra ---------- */
   var tam = parseFloat(localStorage.getItem('tam')) || 1;
   function aplicarTam() { document.documentElement.style.setProperty('--tam', tam); }
@@ -116,6 +129,8 @@
     var i = CANTOS.findIndex(function (c) { return c.id === id; });
     if (i < 0) { location.hash = '#cantos'; return; }
     var c = CANTOS[i];
+    var clave = (conAcordes ? 'a:' : 'c:') + c.id;
+    if (clave !== ultimo) { ultimo = clave; contar(conAcordes ? 'acordes' : 'canto', c.id); }
     mostrar('v-canto', conAcordes ? 'acordes' : 'cantos');
     document.title = c.titulo + (conAcordes ? ' · Acordes' : '') + ' · Novenario a La Purísima';
     $('#volver').href = conAcordes ? '#acordes' : '#cantos';
@@ -230,5 +245,7 @@
   }
   window.addEventListener('hashchange', function () { ruta(); window.scrollTo(0, 0); });
   document.getElementById('anio').textContent = new Date().getFullYear();
+  document.addEventListener('click', function (e) { if (e.target.closest('.descargar')) contar('pdf'); });
+  contar('visita');
   ruta();
 })();

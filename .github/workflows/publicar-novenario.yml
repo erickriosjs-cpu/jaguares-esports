@@ -4,7 +4,7 @@ name: Publicar Novenario La Purísima
 on:
   push:
     branches: [claude/project-thread-uj5se7]
-    paths: ['novenario-purisima/**', '.github/workflows/publicar-novenario.yml']
+    paths: ['novenario-purisima/**', 'novenario-cf/**', '.github/workflows/publicar-novenario.yml']
   workflow_dispatch:
 
 concurrency: publicar-novenario
@@ -16,6 +16,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
       PROYECTO: novenario-purisima
+      D1_NOMBRE: novenario-estadisticas
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,9 +24,23 @@ jobs:
           node-version: 22
       - name: Crear el proyecto de Pages (solo la primera vez)
         run: npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
+      - name: Preparar la base D1 y la carpeta de publicación
+        run: |
+          DB_ID=$(npx --yes wrangler@4 d1 list --json | jq -r --arg n "$D1_NOMBRE" '.[] | select(.name == $n) | .uuid')
+          if [ -z "$DB_ID" ]; then
+            npx --yes wrangler@4 d1 create "$D1_NOMBRE"
+            DB_ID=$(npx --yes wrangler@4 d1 list --json | jq -r --arg n "$D1_NOMBRE" '.[] | select(.name == $n) | .uuid')
+          fi
+          mkdir -p build
+          cp -r novenario-cf/functions build/
+          cp -r novenario-purisima build/public
+          sed -e "s/REEMPLAZAR_CON_EL_ID_DE_D1/$DB_ID/" -e 's|"../novenario-purisima"|"public"|' novenario-cf/wrangler.example.toml > build/wrangler.toml
+          grep -v '^#' build/wrangler.toml
       - name: Publicar
-        run: npx --yes wrangler@4 pages deploy novenario-purisima --project-name "$PROYECTO" --branch main --commit-dirty=true
+        working-directory: build
+        run: npx --yes wrangler@4 pages deploy public --project-name "$PROYECTO" --branch main --commit-dirty=true
       - name: Probar el sitio
         run: |
           sleep 20
           curl -sf "https://$PROYECTO.pages.dev/" | grep -o "<title>.*</title>"
+          curl -sf "https://$PROYECTO.pages.dev/api/panel/estado"

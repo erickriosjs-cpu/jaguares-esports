@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Novenario a La Purísima</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--azul:#0e2a52;--celeste:#2f6fb3;--claro:#eaf2fb;--oro:#b8901e;--texto:#1d2633;--suave:#5b6778;--borde:#dbe5f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fbfcfe;color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--azul);color:#fff;padding:.9rem 1rem}
+header div{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header b{font:600 1.15rem Georgia,serif}
+header a{color:#cfe0f5;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:1rem}
+h1{font:600 1.5rem Georgia,serif;color:var(--azul);margin:.5rem 0}
+h2{font:600 1.15rem Georgia,serif;color:var(--azul);margin:1.6rem 0 .6rem}
+.caja{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:1rem}
+form.caja{max-width:420px;margin:2rem auto}
+label{display:block;font-weight:600;margin-bottom:.3rem}
+input{width:100%;font:inherit;font-size:16px;padding:.75rem;border:2px solid var(--borde);border-radius:10px}
+input:focus{outline:none;border-color:var(--celeste)}
+button{font:600 1rem system-ui,sans-serif;background:var(--azul);color:#fff;border:0;border-radius:10px;padding:.75rem 1.2rem;margin-top:.8rem;min-height:44px;cursor:pointer;width:100%}
+.err{color:#b4361f;min-height:1.4em;margin:.5rem 0 0}
+.nota{color:var(--suave);font-size:.9rem}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+.cifra{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:.9rem 1rem}
+.cifra b{display:block;font:700 2rem/1.1 Georgia,serif;color:var(--azul)}
+.cifra span{color:var(--suave);font-size:.88rem}
+.cifra small{display:block;color:var(--oro);font-weight:600;margin-top:.2rem}
+.filas{display:grid;gap:.35rem}
+.fila{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 3.5rem;align-items:center;gap:.6rem;font-size:.92rem}
+.fila .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.barra{height:12px;background:var(--claro);border-radius:6px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--celeste);border-radius:6px}
+.fila .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vacio{color:var(--suave);font-style:italic}
+.pie{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.pie button{width:auto;background:#fff;color:var(--azul);border:1px solid var(--borde);margin:0}
+@media(max-width:520px){.fila{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) 3rem}}
+</style>
+</head>
+<body>
+<header><div><b>Panel del Novenario</b><a href="/">Ver el sitio →</a></div></header>
+<main>
+  <form class="caja" id="f" hidden>
+    <h1 id="f-t">Entrar al panel</h1>
+    <p class="nota" id="f-n"></p>
+    <label for="clave">Contraseña</label>
+    <input id="clave" type="password" autocomplete="current-password" required minlength="8">
+    <div id="f-2" hidden><label for="clave2" style="margin-top:.8rem">Repetí la contraseña</label><input id="clave2" type="password" autocomplete="new-password" minlength="8"></div>
+    <button type="submit" id="f-b">Entrar</button>
+    <p class="err" id="f-e" role="alert"></p>
+  </form>
+
+  <section id="d" hidden>
+    <h1>Visitas al novenario</h1>
+    <p class="nota" id="d-n"></p>
+    <div class="cifras" id="cifras"></div>
+    <h2>Visitas por día (últimos 30 días)</h2>
+    <p class="nota">Veces que se abrió el link cada día.</p>
+    <div class="caja"><div class="filas" id="dias"></div></div>
+    <h2>Cantos más vistos</h2>
+    <div class="caja"><div class="filas" id="cantos"></div></div>
+    <h2>Acordes más vistos</h2>
+    <div class="caja"><div class="filas" id="acordes"></div></div>
+    <h2>Países</h2>
+    <div class="caja"><div class="filas" id="paises"></div></div>
+    <div class="pie"><span class="nota">Se cuenta desde el 6 de diciembre de 2026. No se guardan datos personales.</span><span><button type="button" id="act">Actualizar</button> <button type="button" id="salir">Salir</button></span></div>
+  </section>
+</main>
+<script src="/js/datos.js?v=5"></script>
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const titulo = {};
+  ((window.NOVENA && window.NOVENA.cantos) || []).forEach((c) => { titulo[c.id] = c.titulo; });
+  let paisNombre = (k) => k;
+  try { const dn = new Intl.DisplayNames(['es'], { type: 'region' }); paisNombre = (k) => (k === 'XX' ? 'Desconocido' : dn.of(k) || k); } catch (e) {}
+  const fmt = (n) => Number(n || 0).toLocaleString('es-NI');
+  let token = '';
+  try { token = sessionStorage.getItem('panel') || localStorage.getItem('panel') || ''; } catch (e) {}
+  let creando = false;
+
+  async function api(ruta, opc = {}) {
+    opc.headers = Object.assign({ 'content-type': 'application/json' }, opc.headers || {}, token ? { authorization: 'Bearer ' + token } : {});
+    const r = await fetch('/api/' + ruta, opc);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(d.error || 'Error'), { status: r.status });
+    return d;
+  }
+  function filas(el, rows, etq) {
+    const max = Math.max(1, ...rows.map((r) => r.n));
+    el.innerHTML = rows.length
+      ? rows.map((r) => '<div class="fila"><span class="t" title="' + esc(etq(r)) + '">' + esc(etq(r)) + '</span><span class="barra"><i style="width:' + (r.n / max * 100).toFixed(1) + '%"></i></span><span class="n">' + fmt(r.n) + '</span></div>').join('')
+      : '<p class="vacio">Todavía no hay datos.</p>';
+  }
+  async function cargar() {
+    let d;
+    try { d = await api('panel/datos'); }
+    catch (e) { if (e.status === 401) { token = ''; try { localStorage.removeItem('panel'); sessionStorage.removeItem('panel'); } catch (x) {} return formulario(); } $('#d-n').textContent = 'No se pudieron cargar los datos. Probá de nuevo.'; return; }
+    $('#f').hidden = true; $('#d').hidden = false;
+    const t = d.totales, h = d.deHoy;
+    const cifra = (n, etq, hoy) => '<div class="cifra"><b>' + fmt(n) + '</b><span>' + etq + '</span><small>' + fmt(hoy) + ' hoy</small></div>';
+    $('#cifras').innerHTML =
+      cifra(t.visita, 'visitas (veces que se abrió el link)', h.visita) +
+      cifra(d.personas, 'personas distintas', d.personasHoy) +
+      cifra(t.canto, 'cantos abiertos', h.canto) +
+      cifra(t.acordes, 'acordes abiertos', h.acordes) +
+      cifra(t.pdf, 'descargas del PDF', h.pdf);
+    $('#d-n').textContent = 'Datos al ' + new Date().toLocaleString('es-NI', { dateStyle: 'long', timeStyle: 'short' });
+    const df = (s) => { const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('es-NI', { weekday: 'short', day: 'numeric', month: 'short' }); };
+    filas($('#dias'), d.porDia.slice().reverse().map((r) => ({ n: r.visitas, d: r.dia, p: r.personas })), (r) => df(r.d));
+    filas($('#cantos'), d.cantos, (r) => titulo[r.clave] || r.clave);
+    filas($('#acordes'), d.acordes, (r) => titulo[r.clave] || r.clave);
+    filas($('#paises'), d.paises, (r) => paisNombre(r.clave));
+  }
+  async function formulario() {
+    $('#d').hidden = true; $('#f').hidden = false;
+    let est = { configurado: true };
+    try { est = await api('panel/estado'); } catch (e) {}
+    creando = !est.configurado;
+    $('#f-t').textContent = creando ? 'Crear la contraseña del panel' : 'Entrar al panel';
+    $('#f-n').textContent = creando ? 'Es la primera vez: elegí una contraseña de al menos 8 caracteres. Solo se puede crear una vez.' : '';
+    $('#f-b').textContent = creando ? 'Crear y entrar' : 'Entrar';
+    $('#f-2').hidden = !creando;
+    $('#clave').autocomplete = creando ? 'new-password' : 'current-password';
+    $('#clave').focus();
+  }
+  $('#f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#f-e').textContent = '';
+    const clave = $('#clave').value;
+    if (creando && clave !== $('#clave2').value) { $('#f-e').textContent = 'Las contraseñas no coinciden.'; return; }
+    $('#f-b').disabled = true;
+    try {
+      const r = await api(creando ? 'panel/crear' : 'panel/entrar', { method: 'POST', body: JSON.stringify({ clave }) });
+      token = r.token; try { localStorage.setItem('panel', token); } catch (x) {}
+      $('#clave').value = ''; $('#clave2').value = '';
+      await cargar();
+    } catch (err) { $('#f-e').textContent = err.message; }
+    $('#f-b').disabled = false;
+  });
+  $('#act').addEventListener('click', cargar);
+  $('#salir').addEventListener('click', async () => { try { await api('panel/salir', { method: 'POST' }); } catch (e) {} token = ''; try { localStorage.removeItem('panel'); } catch (e) {} formulario(); });
+  token ? cargar() : formulario();
+}
+</script>
+</body>
+</html>
