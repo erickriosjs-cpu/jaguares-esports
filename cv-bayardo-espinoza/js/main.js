@@ -1,7 +1,7 @@
 // Visor de documentos
 const visor = document.getElementById('visor');
 const visorImg = visor.querySelector('img');
-document.querySelectorAll('.galeria button').forEach(b => {
+document.querySelectorAll('.galeria button, .proy-img button').forEach(b => {
   b.addEventListener('click', () => {
     const img = b.querySelector('img');
     visorImg.src = b.dataset.full;
@@ -19,7 +19,7 @@ document.getElementById('anio').textContent = new Date().getFullYear();
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
   es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
 }, { threshold: .12 }) : null;
-document.querySelectorAll('.linea > li, .tarjeta, .herr li, .galeria figure, .datos li').forEach(el => {
+document.querySelectorAll('.linea > li, .tarjeta, .herr li, .galeria figure, .proy, .datos li').forEach(el => {
   if (io) { el.classList.add('revelar'); io.observe(el); }
 });
 window.addEventListener('beforeprint', () => document.querySelectorAll('.revelar').forEach(el => el.classList.add('visto')));

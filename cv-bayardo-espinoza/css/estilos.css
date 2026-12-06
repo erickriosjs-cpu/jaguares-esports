@@ -157,3 +157,27 @@ dialog#visor img{max-width:min(1400px,96vw);max-height:90vh;border-radius:10px;b
   .revelar{opacity:1;transform:none}
   .tarjeta:hover{transform:none;box-shadow:none}
 }
+
+/* Portafolio */
+.portafolio{background:var(--fondo)}
+.portafolio + .alterna{background:#fff}
+.portafolio + .alterna .ico{box-shadow:0 0 0 4px #fff,0 0 0 5px var(--borde)}
+.portafolio .ico{box-shadow:0 0 0 4px var(--fondo),0 0 0 5px var(--borde)}
+.galeria-port{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;grid-auto-flow:dense}
+.proy{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--borde);display:flex;flex-direction:column;transition:.2s}
+.proy:hover{box-shadow:0 18px 40px rgba(15,28,43,.12)}
+.proy.doble,.proy.ancho{grid-column:1/-1}
+.ancho .proy-img{justify-items:center}.ancho .proy-img button{max-width:760px}
+.proy-cab{background:linear-gradient(135deg,#123a3a,#14564d 60%,#1a6a5c);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;min-height:150px}
+.proy-cab h3{font-size:1.2rem;font-weight:700;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.01em}
+.proy-cab p{margin:0;color:#cfe5df;font-size:.92rem;max-width:42ch}
+.etiq{display:inline-block;background:#f3efe4;color:var(--navy);font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
+.proy-logo{width:auto;max-width:130px;max-height:110px;flex:none;object-fit:contain;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
+.proy-img{display:grid;grid-template-columns:1fr;gap:6px;background:#f3efe4;padding:10px;flex:1}
+.doble .proy-img{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proy-img button{all:unset;cursor:zoom-in;display:block;border-radius:8px;overflow:hidden}
+.proy-img button:focus-visible{outline:3px solid var(--teal)}
+.proy-img img{width:100%;height:auto;transition:transform .4s}
+.proy-img button:hover img{transform:scale(1.02)}
+@media (max-width:760px){.galeria-port,.doble .proy-img{grid-template-columns:1fr}.proy-cab{min-height:0}.proy-logo{max-width:90px;max-height:80px}}
+@media print{#portafolio{display:none}}
