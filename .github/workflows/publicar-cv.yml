@@ -1,0 +1,31 @@
+# Publica el CV de Bayardo Espinoza (carpeta cv-bayardo-espinoza/) en Cloudflare Pages.
+name: Publicar CV Bayardo Espinoza
+
+on:
+  push:
+    branches: [claude/project-thread-sqq40p]
+    paths: ['cv-bayardo-espinoza/**', '.github/workflows/publicar-cv.yml']
+  workflow_dispatch:
+
+concurrency: publicar-cv
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+      PROYECTO: curriculum-bayardo-espinoza
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Crear el proyecto de Pages (solo la primera vez)
+        run: npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
+      - name: Publicar
+        run: npx --yes wrangler@4 pages deploy cv-bayardo-espinoza --project-name "$PROYECTO" --branch main --commit-dirty=true
+      - name: Probar el sitio
+        run: |
+          sleep 20
+          curl -sf "https://$PROYECTO.pages.dev/" | grep -o "<title>.*</title>"
