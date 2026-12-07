@@ -1,4 +1,4 @@
-# Revisión de solo lectura: qué bases D1 usa cada proyecto de Pages y cada Worker.
+# Revisión de solo lectura (v2): qué bases D1 usa cada proyecto de Pages y cada Worker.
 name: Revisar uso de D1 (solo lectura)
 
 on:
@@ -17,7 +17,7 @@ jobs:
         run: |
           API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
           H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-          for p in $(curl -sf -H "$H" "$API/pages/projects?per_page=100" | jq -r '.result[].name'); do
+          for p in $(curl -sf -H "$H" "$API/pages/projects" | jq -r '.result[].name'); do
             echo "PAGES $p: $(curl -sf -H "$H" "$API/pages/projects/$p" | jq -c '[.result.deployment_configs[]?.d1_databases // {} | to_entries[] | .value.id] | unique')"
           done
           for w in $(curl -sf -H "$H" "$API/workers/scripts" | jq -r '.result[]?.id'); do
