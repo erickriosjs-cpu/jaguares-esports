@@ -1,0 +1,26 @@
+# Revisión de solo lectura: qué bases D1 usa cada proyecto de Pages y cada Worker.
+name: Revisar uso de D1 (solo lectura)
+
+on:
+  push:
+    branches: [claude/project-thread-uj5se7]
+    paths: ['.github/workflows/revisar-d1-cloudflare.yml']
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+    steps:
+      - name: Listar
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          for p in $(curl -sf -H "$H" "$API/pages/projects?per_page=100" | jq -r '.result[].name'); do
+            echo "PAGES $p: $(curl -sf -H "$H" "$API/pages/projects/$p" | jq -c '[.result.deployment_configs[]?.d1_databases // {} | to_entries[] | .value.id] | unique')"
+          done
+          for w in $(curl -sf -H "$H" "$API/workers/scripts" | jq -r '.result[]?.id'); do
+            echo "WORKER $w: $(curl -sf -H "$H" "$API/workers/scripts/$w/settings" | jq -c '[.result.bindings[]? | select(.type=="d1") | .id]' || echo '?')"
+          done
+          echo "D1:"; curl -sf -H "$H" "$API/d1/database?per_page=100" | jq -r '.result[] | "D1 \(.uuid) \(.name)"'
