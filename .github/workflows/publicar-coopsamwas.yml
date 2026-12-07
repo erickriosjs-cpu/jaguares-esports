@@ -1,0 +1,31 @@
+# Publica el sitio de COOPSAMWAS, R.L. (carpeta coopsamwas/) en Cloudflare Pages.
+name: Publicar sitio COOPSAMWAS
+
+on:
+  push:
+    branches: [claude/project-thread-zklq5c]
+    paths: ['coopsamwas/**', '.github/workflows/publicar-coopsamwas.yml']
+  workflow_dispatch:
+
+concurrency: publicar-coopsamwas
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+      PROYECTO: coopsamwas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Crear el proyecto de Pages (solo la primera vez)
+        run: npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
+      - name: Publicar
+        run: npx --yes wrangler@4 pages deploy coopsamwas --project-name "$PROYECTO" --branch main --commit-dirty=true
+      - name: Probar el sitio
+        run: |
+          sleep 20
+          curl -sf "https://$PROYECTO.pages.dev/" | grep -o "<title>.*</title>"
