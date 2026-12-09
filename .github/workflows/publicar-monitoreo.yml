@@ -59,6 +59,7 @@ jobs:
         run: npx --yes wrangler@4 pages deploy public --project-name "$PROYECTO" --branch main --commit-dirty=true
       - name: Publicar el Worker diario (6:00 a. m.)
         if: env.ACTIVAR_CRON == 'si'
+        continue-on-error: true   # si el token no tiene permiso de Workers, la página igual se publica
         working-directory: build/worker
         run: npx --yes wrangler@4 deploy
       - name: Informe de prueba
