@@ -200,7 +200,13 @@ async function leerFuente(f) {
     try {
       const cuerpo = await descargar(url, f.tipo === 'laprensa' ? 900000 : MAX_BYTES_FEED);
       let items = f.tipo === 'laprensa' ? leerPortadaLaPrensa(cuerpo) : leerFeed(cuerpo);
-      if (f.tipo === 'bing') items = items.map(it => ({ ...it, link: linkReal(it.link) }));
+      if (f.tipo === 'bing') items = items.map(it => {
+        // La fecha de Bing no es confiable (a veces llega atrasada): se usa la fecha del enlace /AAAA/MM/DD/.
+        const link = linkReal(it.link);
+        const m = link.match(/\/(20\d\d)\/(\d\d)\/(\d\d)\//);
+        if (!m) return { ...it, link };
+        return { ...it, link, fecha: Date.parse(`${m[1]}-${m[2]}-${m[3]}T06:00:00Z`), soloDia: true };
+      });
       if (items.length) return { items, url, errores };
       errores.push(`${url}: sin noticias`);
     } catch (e) {
@@ -247,7 +253,7 @@ function seleccionar(f, items, rango, yaElegidas, excluirTitulos = []) {
   // La Prensa solo publica la fecha (sin hora) en su portada: se exige que sea del mismo día.
   const enRango = it => {
     if (it.fecha == null) return false;
-    if (f.tipo === 'laprensa') return it.fecha >= rango.inicioDia && it.fecha <= rango.hasta;
+    if (f.tipo === 'laprensa' || it.soloDia) return it.fecha >= rango.inicioDia && it.fecha <= rango.hasta;
     return it.fecha >= rango.desde && it.fecha <= rango.hasta + 15 * 60 * 1000;
   };
   const ruido = /(hor[oó]scopo|receta|loter[ií]a|resultados del sorteo|qu[eé] ver en|en vivo:|minuto a minuto|EN VIVO|cartelera)/i;
