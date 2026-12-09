@@ -13,3 +13,7 @@ const t = armarTexto('2026-12-08', { 'Internacionales': [it[0]], 'La prensa': [i
 console.log('-----\n' + t);
 if (/https?:|www\./.test(t) || /\p{Extended_Pictographic}/u.test(t)) { console.error('FALLA: hay enlace o emoji'); process.exit(1); }
 console.log('OK: sin enlaces ni emojis');
+const x = leerFeed(`<rss><item><title>A</title><link>https://x.com/a</link><description>Uno dos. Tres cuatro cinco seis siete ocho nueve diez once doce. Trece cator ...</description></item>
+<item><title>B</title><link>https://x.com/b</link><description><![CDATA[<p>Sin detallar cuále ...</p>]]></description></item></rss>`);
+console.log(x.map(i => [i.bajada, i.cortada]));
+if (!x[0].cortada || !x[1].cortada) { console.error('FALLA: no detecta bajada cortada'); process.exit(1); }

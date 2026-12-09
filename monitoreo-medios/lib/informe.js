@@ -95,6 +95,16 @@ export function limpiar(texto) {
   return s;
 }
 
+// Bajada que el medio dejó a medias: se cierra en la última oración completa
+// o, si no hay, se quita la palabra cortada.
+function cerrarBajada(s) {
+  if (/[.!?»"”)]$/.test(s)) return s;
+  const fin = Math.max(s.lastIndexOf('. '), s.lastIndexOf('.» '), s.lastIndexOf('.” '));
+  if (fin > s.length * 0.4) return s.slice(0, fin + 1);
+  const esp = s.lastIndexOf(' ');
+  return esp > 0 ? s.slice(0, esp).replace(/[,;:]+$/, '') : s;
+}
+
 function recortar(s, max) {
   if (s.length <= max) return s;
   // corta en el último fin de oración dentro del límite; si no hay, en un espacio
@@ -127,9 +137,11 @@ export function leerFeed(xml) {
     if (!/^https?:/.test(link)) link = crudo(etiqueta(b, ['guid']));
     const fechaTxt = limpiar(etiqueta(b, ['pubDate', 'published', 'updated', 'dc:date']));
     const fecha = fechaTxt ? Date.parse(fechaTxt) : NaN;
+    const desc = etiqueta(b, ['description', 'summary', 'content:encoded', 'content']);
     items.push({
       titulo: limpiar(etiqueta(b, ['title'])),
-      bajada: limpiar(etiqueta(b, ['description', 'summary', 'content:encoded', 'content'])),
+      bajada: limpiar(desc),
+      cortada: /\[\s*(…|&#8230;|&hellip;|\.\.\.)\s*\]|(\.\.\.|…|&#8230;)\s*(<\/p>)?\s*(\]\]>)?\s*$/.test(desc.trim()),
       link: link.trim(),
       fecha: Number.isFinite(fecha) ? fecha : null,
       categorias: [...b.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)].map(c => limpiar(c[1]).toLowerCase()),
@@ -236,7 +248,11 @@ function seleccionar(f, items, ahora, yaElegidas) {
     if ([...yaElegidas, ...elegidas].some(e => parecidas(e.titulo, it.titulo))) continue;
     elegidas.push({
       titulo: it.titulo.replace(/\s*[|–-]\s*(Infobae|CNN|RT|La Prensa|Confidencial|Vatican News)\s*$/i, ''),
-      bajada: recortar(it.bajada && it.bajada !== it.titulo ? it.bajada : '', f.bajadaMax),
+      bajada: (() => {
+        let b = it.bajada && it.bajada !== it.titulo ? it.bajada : '';
+        if (b && it.cortada) b = cerrarBajada(b);
+        return recortar(b, f.bajadaMax);
+      })(),
       fuente: f.nombre,
       link: it.link,
     });

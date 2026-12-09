@@ -66,5 +66,3 @@ jobs:
           curl -s -X POST -H "X-Clave: $CLAVE" "https://$PROYECTO.pages.dev/api/generar" -o prueba.json -w "HTTP %{http_code}\n"
           echo "=== Estado por fuente"; jq '.estado' prueba.json || cat prueba.json
           echo "=== Texto del informe"; jq -r '.texto' prueba.json
-          echo "=== Sondeo de fuentes"
-          curl -s -X POST -H "X-Clave: $CLAVE" -H "Content-Type: application/json" --data @monitoreo-medios/pruebas/sondeo.json "https://$PROYECTO.pages.dev/api/sondeo" | jq .
