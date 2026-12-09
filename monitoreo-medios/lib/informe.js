@@ -218,7 +218,7 @@ async function leerFuente(f) {
 
 // ---------- Selección ----------
 const DURAS = /\b(trump|biden|rubio|vance|casa blanca|washington|congreso|senado|gobierno|president[ea]|canciller|ministr[oa]|elecciones|guerra|ataque|misil|militar|ej[eé]rcito|otan|onu|sanciones|r[eé]gimen|dictadura|rusia|putin|ucrania|zelensky|ir[aá]n|israel|gaza|hamas|hezbol|l[ií]bano|china|taiw[aá]n|venezuela|maduro|delcy|machado|cuba|nicaragua|ortega|murillo|honduras|guatemala|salvador|bukele|costa rica|panam[aá]|colombia|petro|m[eé]xico|sheinbaum|brasil|lula|argentina|milei|papa|vaticano|migrantes|deport|frontera|arancel|cia|fbi|narco|c[aá]rtel|terroris)/gi;
-const BLANDAS = /\b(mariposa|receta|hor[oó]scopo|famos|celebridad|actriz|actor|cantante|pel[ií]cula|serie|netflix|f[uú]tbol|mundial|nba|mlb|gol|moda|belleza|dieta|estudio revela|cient[ií]fic|asteroide|planeta|mascota|perro|gato|viral|tiktok|recompra|bolsa|acciones|nvidia|vikingo|arque[oó]log|c[oó]mic|hollywood|m[uú]sic)/i;
+const BLANDAS = /\b(mariposa|receta|hor[oó]scopo|famos|celebridad|actriz|actor|cantante|pel[ií]cula|serie|netflix|f[uú]tbol|mundial|nba|mlb|gol|moda|belleza|dieta|estudio revela|cient[ií]fic|asteroide|planeta|mascota|perro|gato|viral|tiktok|recompra|bolsa|acciones|nvidia|vikingo|arque[oó]log|c[oó]mic|hollywood|m[uú]sic|tigre|zool[oó]gico|temporal|tormenta|lluvias?|inundaci|clima|sismo|terremoto|hurac[aá]n|accidente|incendio forestal)/i;
 // Solo noticias políticas (pedido del usuario): debe mencionar instituciones, cargos, conflictos o actores políticos.
 const POLITICA = /\b(gobiern|gobernante|president[ea]|vicepresident|mandatari|canciller|ministr|elecci|electoral|votaci|congres|senad|parlament|asamblea|diputad|legislat|partido|oposici|opositor|r[eé]gimen|dictadur|dictador|sanci[oó]n|sanciones|diplom|embajad|cumbre|tratado|negociaci|guerra|bombarde|ataque|ofensiva|misil|militar|ej[eé]rcito|fuerzas armadas|otan|onu|uni[oó]n europea|casa blanca|kremlin|pent[aá]gono|cia|trump|biden|rubio|vance|putin|zelensky|netanyahu|maduro|delcy|machado|urrutia|ortega|murillo|bukele|petro|sheinbaum|lula|milei|noboa|hamas|hezbol|hut[ií]es|terroris|golpe de estado|protesta|manifestaci|exiliad|exilio|desnacionaliz|pres[oa]s? pol[ií]tic|persecuci|represi|derechos humanos|polic[ií]a|alcald|funcionari|estatal|del estado|aduana|migra|deport|arancel|soberan|constituci|decreto|tribunal|fiscal[ií]a|corte suprema|obispos|episcopal|cancillería)/i;
 const OPINION = /\/(opinion|opiniones|columnistas?|columna|editorial|editoriales|blogs?|tribuna|analisis-y-opinion)\//i;
@@ -256,7 +256,7 @@ function seleccionar(f, items, rango, yaElegidas, excluirTitulos = []) {
     if (f.tipo === 'laprensa' || it.soloDia) return it.fecha >= rango.inicioDia && it.fecha <= rango.hasta;
     return it.fecha >= rango.desde && it.fecha <= rango.hasta + 15 * 60 * 1000;
   };
-  const ruido = /(hor[oó]scopo|receta|loter[ií]a|resultados del sorteo|qu[eé] ver en|en vivo:|minuto a minuto|EN VIVO|cartelera)/i;
+  const ruido = /(^video:|^fotos:|^en fotos|hor[oó]scopo|receta|loter[ií]a|resultados del sorteo|qu[eé] ver en|en vivo:|minuto a minuto|EN VIVO|cartelera)/i;
   let candidatos = items.filter(it => it.titulo && it.link
     && !(f.excluir && f.excluir.test(it.link))
     && !ruido.test(it.titulo)

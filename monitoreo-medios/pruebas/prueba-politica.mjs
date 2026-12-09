@@ -14,3 +14,4 @@ if (!esOpinion({ titulo: 'Opinión: algo', link: 'https://x.com/a/' })) { consol
 if (esOpinion({ titulo: 'Noticia', link: 'https://www.laprensani.com/2026/12/08/politica/x' })) { console.error('FALLA falso positivo opinión'); mal++; }
 if (mal) process.exit(1);
 console.log('OK: filtro político y de opinión');
+for (const t of ['Un tigre tiene en vilo a la India: desplegaron militares', 'Fuerte temporal en Asunción: ocho muertos']) if (esPolitica({ titulo: t, bajada: '' })) { console.error('FALLA:', t); process.exit(1); }
