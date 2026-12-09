@@ -1,44 +1,44 @@
-// Arma el informe diario de noticias a partir de los RSS de cada medio.
+// Arma el informe diario de noticias a partir de los RSS y portadas de cada medio.
 // Sin emojis y sin enlaces en el texto final: pensado para pegar en WhatsApp.
 
+// tipo: rss (feed propio), bing (Bing Noticias filtrado por sitio, para medios que bloquean a Cloudflare),
+//       laprensa (portada de laprensani.com, en el orden editorial del diario).
+// ordenar: 'relevancia' prioriza política y asuntos internacionales; 'portada' respeta el orden del medio.
+const bing = q => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&setlang=es&qft=sortbydate%3d%221%22`;
 export const FUENTES = [
   {
-    id: 'papa', nombre: 'Vatican News', seccion: 'El Papa', cantidad: 1,
+    id: 'papa', nombre: 'Vatican News', seccion: 'El Papa', cantidad: 1, tipo: 'rss', ordenar: 'portada',
     urls: ['https://www.vaticannews.va/es/papa.rss.xml', 'https://www.vaticannews.va/es.rss.xml'],
     bajadaMax: 700,
   },
   {
-    id: 'infobae', nombre: 'Infobae', seccion: 'Internacionales', cantidad: 4,
-    urls: [
-      'https://www.infobae.com/arc/outboundfeeds/rss/category/america/?outputType=xml',
-      'https://www.infobae.com/arc/outboundfeeds/rss/?outputType=xml',
-    ],
-    // Solo secciones de noticias duras.
-    incluir: /\/(america-latina|mundo|estados-unidos|venezuela|cuba|eeuu|politica|colombia|mexico|centroamerica|america\/[a-z-]*\/?\d{4})\b/i,
-    excluir: /\/(deportes|entretenimiento|teleshow|tendencias|salud|cultura|tecno|tecnologia|gastronomia|recetas|horoscopo|estilo|moda|turismo|espacio-no-editorial|parati|que-puedes-ver|mascotas|ciencia|virales|movant|educacion|autos|lifestyle|wapo|fotos|video)/i,
+    id: 'infobae', nombre: 'Infobae', seccion: 'Internacionales', cantidad: 4, tipo: 'bing', ordenar: 'relevancia',
+    urls: [bing('site:infobae.com/america'), bing('site:infobae.com')],
+    incluir: /infobae\.com\/(america\/(mundo|america-latina|venezuela|eeuu|estados-unidos|politica)|estados-unidos|venezuela|cuba)\//i,
+    excluir: /\/(agencias|deportes|entretenimiento|teleshow|tendencias|salud|cultura|tecno|tecnologia|gastronomia|recetas|horoscopo|estilo|moda|turismo|espacio-no-editorial|parati|que-puedes-ver|mascotas|ciencia|virales|movant|educacion|autos|lifestyle|wapo|fotos|video|economia|sociedad)\//i,
     bajadaMax: 400,
   },
   {
-    id: 'rt', nombre: 'RT', seccion: 'Internacionales', cantidad: 2,
-    urls: ['https://actualidad.rt.com/feeds/all.rss', 'https://esp.rt.com/feeds/all.rss', 'https://actualidad.rt.com/rss'],
+    id: 'rt', nombre: 'RT', seccion: 'Internacionales', cantidad: 2, tipo: 'rss', ordenar: 'relevancia',
+    urls: ['https://actualidad.rt.com/feeds/all.rss', 'https://esp.rt.com/feeds/all.rss'],
     excluir: /\/(deportes|viral|ciencias|tecnologia|cultura|programas|video|opinion)\b/i,
     bajadaMax: 400,
   },
   {
-    id: 'cnn', nombre: 'CNN', seccion: 'Internacionales', cantidad: 2,
-    urls: ['https://cnnespanol.cnn.com/feed/', 'https://cnnespanol.cnn.com/feed'],
-    excluir: /\/(video|entretenimiento|estilo|deportes|salud|tecnologia|ciencia|viajes|cnn-underscored|horoscopo|comida)\b/i,
+    id: 'cnn', nombre: 'CNN', seccion: 'Internacionales', cantidad: 2, tipo: 'bing', ordenar: 'relevancia',
+    urls: [bing('site:cnnespanol.cnn.com')],
+    excluir: /\/(video|videos|entretenimiento|estilo|deportes|salud|tecnologia|ciencia|viajes|cnn-underscored|horoscopo|comida|economia)\//i,
     bajadaMax: 400,
   },
   {
-    id: 'laprensa', nombre: 'La Prensa', seccion: 'La prensa', cantidad: 7,
-    urls: ['https://www.laprensani.com/feed/', 'https://www.laprensani.com/feed'],
-    excluir: /\/(horoscopo|farandula|vida|espectaculo|entretenimiento|tecnologia)\//i,
+    id: 'laprensa', nombre: 'La Prensa', seccion: 'La prensa', cantidad: 7, tipo: 'laprensa', ordenar: 'portada',
+    urls: ['https://www.laprensani.com/'],
+    excluir: /\/(horoscopo|farandula|espectaculo|entretenimiento|tecnologia|videos?)\//i,
     bajadaMax: 400,
   },
   {
-    id: 'confidencial', nombre: 'Confidencial', seccion: 'Confidencial', cantidad: 3,
-    urls: ['https://confidencial.digital/feed/', 'https://confidencial.digital/feed'],
+    id: 'confidencial', nombre: 'Confidencial', seccion: 'Confidencial', cantidad: 3, tipo: 'rss', ordenar: 'portada',
+    urls: ['https://confidencial.digital/feed/'],
     excluir: /\/(podcast|video)\//i,
     bajadaMax: 400,
   },
@@ -85,11 +85,12 @@ export function limpiar(texto) {
   s = s.replace(/<(script|style|figure|figcaption)[\s\S]*?<\/\1>/gi, ' ');
   s = s.replace(/<[^>]+>/g, ' ');
   s = decodificar(s); // dobles codificaciones
-  s = s.replace(/(La entrada|The post|El post)\s.+?\s(se public[oó] primero en|apareci[oó] primero en|appeared first on)\s.+$/i, '');
+  s = s.replace(/\s(La entrada|The post|El post)\s[\s\S]*$/, '');
   s = s.replace(RE_URL, '');
   s = s.replace(RE_EMOJI, '');
   s = s.replace(/\[\s*(…|\.\.\.|&hellip;)\s*\]/g, '');
-  s = s.replace(/\s*(Leer más|Seguir leyendo|Continuar leyendo|Lee más)\.?\s*$/i, '');
+  s = s.replace(/\s*(Leer todo|Leer más|Seguir leyendo|Continuar leyendo|Lee más)\.?\s*$/i, '');
+  s = s.replace(/\s*(\.\.\.|…)\s*$/, ''); // resúmenes cortados de Bing
   s = s.replace(/\s+/g, ' ').trim();
   return s;
 }
@@ -137,7 +138,7 @@ export function leerFeed(xml) {
   return items;
 }
 
-async function descargar(url) {
+async function descargar(url, maxBytes = MAX_BYTES_FEED) {
   const r = await fetch(url, {
     headers: { 'User-Agent': UA, Accept: 'application/rss+xml, application/xml, text/xml, */*' },
     cf: { cacheTtl: 300 },
@@ -145,14 +146,41 @@ async function descargar(url) {
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const txt = await r.text();
-  return txt.length > MAX_BYTES_FEED ? txt.slice(0, MAX_BYTES_FEED) : txt;
+  return txt.length > maxBytes ? txt.slice(0, maxBytes) : txt;
+}
+
+// Portada de La Prensa: cada <article> trae titular (itemprop=headline) y bajada (itemprop=description).
+export function leerPortadaLaPrensa(html) {
+  const items = [], vistos = new Set();
+  const re = /<article\b[^>]*NewsArticle[^>]*>([\s\S]*?)<\/article>/gi;
+  let m;
+  while ((m = re.exec(html)) && items.length < 60) {
+    const b = m[1];
+    const h = b.match(/itemprop="headline"[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!h || vistos.has(h[1])) continue;
+    vistos.add(h[1]);
+    const d = b.match(/itemprop="description"[^>]*>([\s\S]*?)<\/div>/i);
+    const f = b.match(/itemprop="datePublished" content="([^"]+)"/i);
+    const fecha = f ? Date.parse(f[1]) : NaN;
+    items.push({ titulo: limpiar(h[2]), bajada: d ? limpiar(d[1]) : '', link: h[1], fecha: Number.isFinite(fecha) ? fecha : null });
+  }
+  return items;
+}
+
+// Bing Noticias: el enlace real va en el parámetro url=.
+function linkReal(link) {
+  const m = link.match(/[?&]url=([^&]+)/);
+  if (!m) return link;
+  try { return decodeURIComponent(m[1]); } catch { return link; }
 }
 
 async function leerFuente(f) {
   const errores = [];
   for (const url of f.urls) {
     try {
-      const items = leerFeed(await descargar(url));
+      const cuerpo = await descargar(url, f.tipo === 'laprensa' ? 900000 : MAX_BYTES_FEED);
+      let items = f.tipo === 'laprensa' ? leerPortadaLaPrensa(cuerpo) : leerFeed(cuerpo);
+      if (f.tipo === 'bing') items = items.map(it => ({ ...it, link: linkReal(it.link) }));
       if (items.length) return { items, url, errores };
       errores.push(`${url}: sin noticias`);
     } catch (e) {
@@ -163,6 +191,15 @@ async function leerFuente(f) {
 }
 
 // ---------- Selección ----------
+const DURAS = /\b(trump|biden|rubio|vance|casa blanca|washington|congreso|senado|gobierno|president[ea]|canciller|ministr[oa]|elecciones|guerra|ataque|misil|militar|ej[eé]rcito|otan|onu|sanciones|r[eé]gimen|dictadura|rusia|putin|ucrania|zelensky|ir[aá]n|israel|gaza|hamas|hezbol|l[ií]bano|china|taiw[aá]n|venezuela|maduro|delcy|machado|cuba|nicaragua|ortega|murillo|honduras|guatemala|salvador|bukele|costa rica|panam[aá]|colombia|petro|m[eé]xico|sheinbaum|brasil|lula|argentina|milei|papa|vaticano|migrantes|deport|frontera|arancel|cia|fbi|narco|c[aá]rtel|terroris)/gi;
+const BLANDAS = /\b(mariposa|receta|hor[oó]scopo|famos|celebridad|actriz|actor|cantante|pel[ií]cula|serie|netflix|f[uú]tbol|mundial|nba|mlb|gol|moda|belleza|dieta|estudio revela|cient[ií]fic|asteroide|planeta|mascota|perro|gato|viral|tiktok|recompra|bolsa|acciones|nvidia|vikingo|arque[oó]log)/i;
+function puntaje(it) {
+  const t = it.titulo + ' ' + (it.bajada || '').slice(0, 200);
+  const duras = t.match(DURAS);
+  let p = duras ? Math.min(duras.length, 3) * 2 : 0;
+  if (BLANDAS.test(t)) p -= 5;
+  return p;
+}
 const PALABRAS_VACIAS = new Set('el la los las de del y en a un una que por con para se su sus al lo es como mas más tras sobre ante sin este esta'.split(' '));
 function claves(t) {
   return new Set(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !PALABRAS_VACIAS.has(w)));
@@ -180,7 +217,7 @@ function seleccionar(f, items, ahora, yaElegidas) {
   let candidatos = items.filter(it => it.titulo && it.link
     && !(f.excluir && f.excluir.test(it.link))
     && !ruido.test(it.titulo)
-    && (it.fecha == null || it.fecha >= limite));
+    && (f.tipo === 'laprensa' || it.fecha == null || it.fecha >= limite));
   if (f.id === 'papa') {
     const papa = candidatos.filter(it => /(papa|pont[ií]fice|le[oó]n xiv|santo padre|[aá]ngelus|vaticano)/i.test(it.titulo + ' ' + it.bajada));
     if (papa.length) candidatos = papa;
@@ -188,6 +225,10 @@ function seleccionar(f, items, ahora, yaElegidas) {
   if (f.incluir) {
     const pref = candidatos.filter(it => f.incluir.test(it.link));
     if (pref.length >= f.cantidad) candidatos = pref;
+  }
+  if (f.ordenar === 'relevancia') {
+    candidatos = candidatos.map((it, i) => ({ it, i, p: puntaje(it) }))
+      .sort((a, b) => b.p - a.p || a.i - b.i).map(x => x.it);
   }
   const elegidas = [];
   for (const it of candidatos) {
