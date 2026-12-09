@@ -28,5 +28,21 @@ export async function onRequest({ request, env, params }) {
     const r = await generarYGuardar(env, { avisar });
     return json({ fecha: r.fecha, total: r.total, aviso: r.aviso, estado: r.estado, texto: r.texto });
   }
+  // Diagnóstico de fuentes desde Cloudflare (protegido con la misma clave).
+  if (request.method === 'POST' && ruta === 'sondeo') {
+    const clave = await obtenerConfig(db, 'clave_generar');
+    if (!clave || request.headers.get('X-Clave') !== clave) return json({ error: 'No autorizado' }, 401);
+    const urls = await request.json();
+    const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+    const salida = [];
+    for (const u of urls) {
+      try {
+        const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'es-419,es;q=0.9' } });
+        const t = await r.text();
+        salida.push({ u, status: r.status, largo: t.length, muestra: t.slice(0, 1500), titulares: [...t.matchAll(/<(?:h[1-3]|a)[^>]*>([^<]{40,180})<\/(?:h[1-3]|a)>/g)].slice(0, 15).map(m => m[1].trim()) });
+      } catch (e) { salida.push({ u, error: e.message }); }
+    }
+    return json(salida);
+  }
   return json({ error: 'No encontrado' }, 404);
 }
