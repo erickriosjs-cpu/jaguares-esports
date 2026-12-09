@@ -95,14 +95,12 @@ export function limpiar(texto) {
   return s;
 }
 
-// Bajada que el medio dejó a medias: se cierra en la última oración completa
-// o, si no hay, se quita la palabra cortada.
+// Bajada que el medio dejó a medias: se cierra en la última oración completa si la hay;
+// si no, se deja tal cual (los medios cortan en palabra completa).
 function cerrarBajada(s) {
   if (/[.!?»"”)]$/.test(s)) return s;
   const fin = Math.max(s.lastIndexOf('. '), s.lastIndexOf('.» '), s.lastIndexOf('.” '));
-  if (fin > s.length * 0.4) return s.slice(0, fin + 1);
-  const esp = s.lastIndexOf(' ');
-  return esp > 0 ? s.slice(0, esp).replace(/[,;:]+$/, '') : s;
+  return fin > s.length * 0.4 ? s.slice(0, fin + 1) : s;
 }
 
 function recortar(s, max) {
