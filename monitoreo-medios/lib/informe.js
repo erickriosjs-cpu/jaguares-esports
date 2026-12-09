@@ -27,7 +27,7 @@ export const FUENTES = [
   {
     id: 'cnn', nombre: 'CNN', seccion: 'Internacionales', cantidad: 2, tipo: 'bing', ordenar: 'relevancia',
     urls: [bing('site:cnnespanol.cnn.com')],
-    excluir: /\/(video|videos|entretenimiento|estilo|deportes|salud|tecnologia|ciencia|viajes|cnn-underscored|horoscopo|comida|economia)\//i,
+    excluir: /\/(video|videos|entretenimiento|estilo|deportes|salud|tecnologia|ciencia|viajes|cnn-underscored|horoscopo|comida|economia|cultura|entretenimiento|tendencias)\//i,
     bajadaMax: 400,
   },
   {
@@ -212,7 +212,7 @@ async function leerFuente(f) {
 
 // ---------- Selección ----------
 const DURAS = /\b(trump|biden|rubio|vance|casa blanca|washington|congreso|senado|gobierno|president[ea]|canciller|ministr[oa]|elecciones|guerra|ataque|misil|militar|ej[eé]rcito|otan|onu|sanciones|r[eé]gimen|dictadura|rusia|putin|ucrania|zelensky|ir[aá]n|israel|gaza|hamas|hezbol|l[ií]bano|china|taiw[aá]n|venezuela|maduro|delcy|machado|cuba|nicaragua|ortega|murillo|honduras|guatemala|salvador|bukele|costa rica|panam[aá]|colombia|petro|m[eé]xico|sheinbaum|brasil|lula|argentina|milei|papa|vaticano|migrantes|deport|frontera|arancel|cia|fbi|narco|c[aá]rtel|terroris)/gi;
-const BLANDAS = /\b(mariposa|receta|hor[oó]scopo|famos|celebridad|actriz|actor|cantante|pel[ií]cula|serie|netflix|f[uú]tbol|mundial|nba|mlb|gol|moda|belleza|dieta|estudio revela|cient[ií]fic|asteroide|planeta|mascota|perro|gato|viral|tiktok|recompra|bolsa|acciones|nvidia|vikingo|arque[oó]log)/i;
+const BLANDAS = /\b(mariposa|receta|hor[oó]scopo|famos|celebridad|actriz|actor|cantante|pel[ií]cula|serie|netflix|f[uú]tbol|mundial|nba|mlb|gol|moda|belleza|dieta|estudio revela|cient[ií]fic|asteroide|planeta|mascota|perro|gato|viral|tiktok|recompra|bolsa|acciones|nvidia|vikingo|arque[oó]log|c[oó]mic|hollywood|m[uú]sic)/i;
 function puntaje(it) {
   const t = it.titulo + ' ' + (it.bajada || '').slice(0, 200);
   const duras = t.match(DURAS);
