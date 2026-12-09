@@ -29,6 +29,7 @@ jobs:
         run: |
           node monitoreo-medios/pruebas/prueba-formato.mjs
           node monitoreo-medios/pruebas/prueba-rango.mjs
+          node monitoreo-medios/pruebas/prueba-politica.mjs
       - name: Crear el proyecto de Pages (solo la primera vez)
         run: npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
       - name: Preparar la base D1
@@ -67,6 +68,6 @@ jobs:
           sleep 45
           CLAVE=$(npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --json --command "SELECT valor FROM config WHERE clave='clave_generar'" | jq -r '.[0].results[0].valor')
           echo "::add-mask::$CLAVE"
-          curl -s -X POST -H "X-Clave: $CLAVE" "https://$PROYECTO.pages.dev/api/generar?avisar=1" -o prueba.json -w "HTTP %{http_code}\n"
+          curl -s -X POST -H "X-Clave: $CLAVE" "https://$PROYECTO.pages.dev/api/generar" -o prueba.json -w "HTTP %{http_code}\n"
           echo "=== Estado por fuente"; jq '.estado' prueba.json || cat prueba.json
           echo "=== Texto del informe"; jq -r '.texto' prueba.json

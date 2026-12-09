@@ -213,6 +213,18 @@ async function leerFuente(f) {
 // ---------- Selección ----------
 const DURAS = /\b(trump|biden|rubio|vance|casa blanca|washington|congreso|senado|gobierno|president[ea]|canciller|ministr[oa]|elecciones|guerra|ataque|misil|militar|ej[eé]rcito|otan|onu|sanciones|r[eé]gimen|dictadura|rusia|putin|ucrania|zelensky|ir[aá]n|israel|gaza|hamas|hezbol|l[ií]bano|china|taiw[aá]n|venezuela|maduro|delcy|machado|cuba|nicaragua|ortega|murillo|honduras|guatemala|salvador|bukele|costa rica|panam[aá]|colombia|petro|m[eé]xico|sheinbaum|brasil|lula|argentina|milei|papa|vaticano|migrantes|deport|frontera|arancel|cia|fbi|narco|c[aá]rtel|terroris)/gi;
 const BLANDAS = /\b(mariposa|receta|hor[oó]scopo|famos|celebridad|actriz|actor|cantante|pel[ií]cula|serie|netflix|f[uú]tbol|mundial|nba|mlb|gol|moda|belleza|dieta|estudio revela|cient[ií]fic|asteroide|planeta|mascota|perro|gato|viral|tiktok|recompra|bolsa|acciones|nvidia|vikingo|arque[oó]log|c[oó]mic|hollywood|m[uú]sic)/i;
+// Solo noticias políticas (pedido del usuario): debe mencionar instituciones, cargos, conflictos o actores políticos.
+const POLITICA = /\b(gobiern|gobernante|president[ea]|vicepresident|mandatari|canciller|ministr|elecci|electoral|votaci|congres|senad|parlament|asamblea|diputad|legislat|partido|oposici|opositor|r[eé]gimen|dictadur|dictador|sanci[oó]n|sanciones|diplom|embajad|cumbre|tratado|negociaci|guerra|bombarde|ataque|ofensiva|misil|militar|ej[eé]rcito|fuerzas armadas|otan|onu|uni[oó]n europea|casa blanca|kremlin|pent[aá]gono|cia|trump|biden|rubio|vance|putin|zelensky|netanyahu|maduro|delcy|machado|urrutia|ortega|murillo|bukele|petro|sheinbaum|lula|milei|noboa|hamas|hezbol|hut[ií]es|terroris|golpe de estado|protesta|manifestaci|exiliad|exilio|desnacionaliz|pres[oa]s? pol[ií]tic|persecuci|represi|derechos humanos|polic[ií]a|alcald|funcionari|estatal|del estado|aduana|migra|deport|arancel|soberan|constituci|decreto|tribunal|fiscal[ií]a|corte suprema|obispos|episcopal|cancillería)/i;
+const OPINION = /\/(opinion|opiniones|columnistas?|columna|editorial|editoriales|blogs?|tribuna|analisis-y-opinion)\//i;
+export function esPolitica(it) {
+  const t = it.titulo + ' ' + (it.bajada || '');
+  return POLITICA.test(t) && !BLANDAS.test(it.titulo);
+}
+export function esOpinion(it) {
+  return OPINION.test(it.link || '') || /^(opini[oó]n|columna|editorial|an[aá]lisis)\s*[:|]/i.test(it.titulo)
+    || (it.categorias || []).some(c => /^(opini[oó]n|columnistas?|editorial)/i.test(c));
+}
+
 function puntaje(it) {
   const t = it.titulo + ' ' + (it.bajada || '').slice(0, 200);
   const duras = t.match(DURAS);
@@ -243,6 +255,8 @@ function seleccionar(f, items, rango, yaElegidas, excluirTitulos = []) {
     && !(f.excluir && f.excluir.test(it.link))
     && !ruido.test(it.titulo)
     && enRango(it)
+    && !esOpinion(it)
+    && (f.id === 'papa' || esPolitica(it))
     && !excluirTitulos.some(t => parecidas(t, it.titulo)));
   if (f.id === 'papa') {
     const papa = candidatos.filter(it => /(papa|pont[ií]fice|le[oó]n xiv|santo padre|[aá]ngelus|vaticano)/i.test(it.titulo + ' ' + it.bajada));
