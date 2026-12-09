@@ -1,8 +1,5 @@
-["https://www.infobae.com/america/",
- "https://www.infobae.com/arc/outboundfeeds/rss/category/america/",
- "https://www.infobae.com/feeds/rss/",
- "https://www.laprensani.com/",
- "https://www.laprensani.com/wp-json/wp/v2/posts?per_page=3",
- "https://www.laprensani.com/seccion/nacionales/feed/",
- "https://cnnespanol.cnn.com/",
- "https://cnnespanol.cnn.com/latinoamerica"]
+[{"u":"https://www.laprensani.com/","buscar":["Fidel Moreno miente","Noches más frescas"],"ventana":900,"max":1},
+ {"u":"https://cnnespanol.cnn.com/","buscar":["container__headline-text","ld+json"],"ventana":500,"max":3},
+ {"u":"https://news.google.com/rss/search?q=site:infobae.com/america+when:1d&hl=es-419&gl=US&ceid=US:es-419","inicio":2500},
+ {"u":"https://www.bing.com/news/search?q=site%3ainfobae.com&format=rss&setlang=es","inicio":2500},
+ {"u":"https://confidencial.digital/feed/","buscar":["La entrada"],"ventana":300,"max":1}]

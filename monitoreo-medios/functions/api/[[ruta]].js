@@ -32,15 +32,20 @@ export async function onRequest({ request, env, params }) {
   if (request.method === 'POST' && ruta === 'sondeo') {
     const clave = await obtenerConfig(db, 'clave_generar');
     if (!clave || request.headers.get('X-Clave') !== clave) return json({ error: 'No autorizado' }, 401);
-    const urls = await request.json();
+    const pedidos = await request.json(); // [{u, buscar: [textos], ventana}]
     const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
     const salida = [];
-    for (const u of urls) {
+    for (const p of pedidos) {
       try {
-        const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'es-419,es;q=0.9' } });
+        const r = await fetch(p.u, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'es-419,es;q=0.9' } });
         const t = await r.text();
-        salida.push({ u, status: r.status, largo: t.length, muestra: t.slice(0, 1500), titulares: [...t.matchAll(/<(?:h[1-3]|a)[^>]*>([^<]{40,180})<\/(?:h[1-3]|a)>/g)].slice(0, 15).map(m => m[1].trim()) });
-      } catch (e) { salida.push({ u, error: e.message }); }
+        const trozos = [];
+        for (const b of (p.buscar || [])) {
+          let i = -1, n = 0;
+          while ((i = t.indexOf(b, i + 1)) >= 0 && n < (p.max || 2)) { trozos.push(t.slice(Math.max(0, i - (p.ventana || 400)), i + (p.ventana || 400))); n++; i += b.length; }
+        }
+        salida.push({ u: p.u, status: r.status, largo: t.length, inicio: t.slice(0, p.inicio || 300), trozos });
+      } catch (e) { salida.push({ u: p.u, error: e.message }); }
     }
     return json(salida);
   }
