@@ -5,14 +5,26 @@ export async function obtenerConfig(db, clave) {
   return r ? r.valor : null;
 }
 
-// Genera el informe del día, lo guarda (reemplaza el del mismo día) y avisa.
-export async function generarYGuardar(env, { avisar = true } = {}) {
-  const inf = await generarInforme(new Date());
-  await env.DB.prepare('INSERT OR REPLACE INTO informes (fecha, texto, datos, creado) VALUES (?, ?, ?, datetime(\'now\'))')
-    .bind(inf.fecha, inf.texto, JSON.stringify({ noticias: inf.noticias, estado: inf.estado }))
+// Turno según la hora de Nicaragua (UTC-6): antes de las 12:00 matutino, después vespertino.
+export function turnoPorHora(ahora = new Date()) {
+  return ((ahora.getUTCHours() + 18) % 24) < 12 ? 'matutino' : 'vespertino';
+}
+
+// Genera el informe del turno, lo guarda (reemplaza el mismo turno del día) y avisa.
+export async function generarYGuardar(env, { turno, avisar = true, ahora = new Date() } = {}) {
+  turno = turno || turnoPorHora(ahora);
+  let excluir = [];
+  if (turno === 'vespertino') {
+    // No repetir lo que ya salió en el matutino del mismo día.
+    const fechaNi = new Date(ahora.getTime() - 6 * 3600 * 1000).toISOString().slice(0, 10);
+    const am = await env.DB.prepare('SELECT datos FROM reportes WHERE id = ?').bind(`${fechaNi}-matutino`).first();
+    if (am) { try { excluir = JSON.parse(am.datos).noticias.map(n => n.titulo); } catch {} }
+  }
+  const inf = await generarInforme(ahora, turno, excluir);
+  await env.DB.prepare('INSERT OR REPLACE INTO reportes (id, fecha, turno, texto, datos, creado) VALUES (?, ?, ?, ?, ?, datetime(\'now\'))')
+    .bind(`${inf.fecha}-${inf.turno}`, inf.fecha, inf.turno, inf.texto, JSON.stringify({ noticias: inf.noticias, estado: inf.estado }))
     .run();
-  let aviso = 'sin configurar';
-  if (avisar) aviso = await enviarAviso(env, inf);
+  const aviso = avisar ? await enviarAviso(env, inf) : 'no solicitado';
   return { ...inf, aviso };
 }
 
@@ -23,8 +35,8 @@ async function enviarAviso(env, inf) {
   const [a, m, d] = inf.fecha.split('-');
   const r = await fetch(`https://ntfy.sh/${encodeURIComponent(tema)}`, {
     method: 'POST',
-    headers: { Title: 'Informe de noticias listo', Click: pagina, Priority: 'high' },
-    body: `El informe del ${Number(d)}/${Number(m)}/${a} ya está listo con ${inf.total} noticias. Toca para abrirlo y copiarlo.`,
+    headers: { Title: `Resumen ${inf.turno} listo`, Click: `${pagina}?id=${inf.fecha}-${inf.turno}`, Priority: 'high' },
+    body: `El resumen ${inf.turno} del ${Number(d)}/${Number(m)}/${a} ya está listo con ${inf.total} noticias. Toca para abrirlo y copiarlo.`,
   });
   return r.ok ? 'enviado' : `error ${r.status}`;
 }

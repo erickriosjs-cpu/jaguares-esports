@@ -28,7 +28,7 @@
 <body>
 <header>
   <h1>Informe de noticias nacionales e internacionales</h1>
-  <p>Se prepara todos los días a las 6:00 a. m. (hora de Nicaragua)</p>
+  <p>Resumen matutino a las 6:00 a. m. y vespertino a las 4:00 p. m. (hora de Nicaragua)</p>
 </header>
 <main>
   <div class="barra">
@@ -45,23 +45,23 @@ const $ = s => document.querySelector(s);
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 let textoActual = '';
 
-function etiquetaFecha(f) { const [a, m, d] = f.split('-').map(Number); return `${d} de ${MESES[m-1]} de ${a}`; }
+function etiqueta(r) { const [a, m, d] = r.fecha.split('-').map(Number); return `${d} de ${MESES[m-1]} de ${a}, ${r.turno}`; }
 
-async function cargar(fecha) {
+async function cargar(id) {
   $('#texto').textContent = 'Cargando...';
-  const r = await fetch('/api/informes/' + (fecha || 'ultimo'));
-  if (!r.ok) { $('#texto').textContent = 'Todavía no hay informe para esta fecha.'; textoActual = ''; return; }
+  const r = await fetch('/api/informes/' + (id || 'ultimo'));
+  if (!r.ok) { $('#texto').textContent = 'Todavía no hay informe.'; textoActual = ''; return; }
   const d = await r.json();
   textoActual = d.texto;
   $('#texto').textContent = d.texto;
   $('#meta').textContent = 'Generado: ' + new Date(d.creado.replace(' ', 'T') + 'Z').toLocaleString('es-NI', { timeZone: 'America/Managua' });
-  if (!fecha) $('#historial').value = d.fecha;
+  $('#historial').value = d.id;
 }
 
 async function cargarHistorial() {
   const r = await fetch('/api/informes');
-  const fechas = r.ok ? await r.json() : [];
-  $('#historial').innerHTML = fechas.map(f => `<option value="${f}">${etiquetaFecha(f)}</option>`).join('');
+  const lista = r.ok ? await r.json() : [];
+  $('#historial').innerHTML = lista.map(x => `<option value="${x.id}">${etiqueta(x)}</option>`).join('');
 }
 
 async function copiar() {
@@ -83,7 +83,7 @@ $('#compartir').onclick = () => {
 };
 $('#historial').onchange = e => cargar(e.target.value);
 
-cargarHistorial().then(() => cargar());
+cargarHistorial().then(() => cargar(new URLSearchParams(location.search).get('id')));
 </script>
 </body>
 </html>

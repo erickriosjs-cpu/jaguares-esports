@@ -1,6 +1,6 @@
 # Publica el Monitoreo de medios (carpeta monitoreo-medios/) en Cloudflare:
 # página + API en Pages (proyecto monitoreo-medios), base D1 monitoreo-medios,
-# y el Worker con Cron Trigger diario (12:00 UTC = 6:00 a. m. Nicaragua) cuando ACTIVAR_CRON es "si".
+# y el Worker con Cron Triggers (6:00 a. m. y 4:00 p. m. Nicaragua) cuando ACTIVAR_CRON es "si".
 name: Publicar Monitoreo de medios
 
 on:
@@ -19,14 +19,16 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
       PROYECTO: monitoreo-medios
       D1_NOMBRE: monitoreo-medios
-      ACTIVAR_CRON: "no"
+      ACTIVAR_CRON: "si"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Prueba de formato (sin red)
-        run: node monitoreo-medios/pruebas/prueba-formato.mjs
+        run: |
+          node monitoreo-medios/pruebas/prueba-formato.mjs
+          node monitoreo-medios/pruebas/prueba-rango.mjs
       - name: Crear el proyecto de Pages (solo la primera vez)
         run: npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
       - name: Preparar la base D1
@@ -38,6 +40,7 @@ jobs:
           fi
           echo "DB_ID=$DB_ID" >> "$GITHUB_ENV"
           npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --file monitoreo-medios/migrations/0001_esquema.sql
+          npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --file monitoreo-medios/migrations/0002_turnos.sql
           CLAVE=$(openssl rand -hex 24); TEMA="informe-noticias-$(openssl rand -hex 6)"
           npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --command \
             "INSERT OR IGNORE INTO config (clave, valor) VALUES ('clave_generar', '$CLAVE'), ('ntfy_tema', '$TEMA'), ('url_pagina', 'https://$PROYECTO.pages.dev/');"
@@ -60,9 +63,9 @@ jobs:
         run: npx --yes wrangler@4 deploy
       - name: Informe de prueba
         run: |
-          sleep 25
+          sleep 45
           CLAVE=$(npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --json --command "SELECT valor FROM config WHERE clave='clave_generar'" | jq -r '.[0].results[0].valor')
           echo "::add-mask::$CLAVE"
-          curl -s -X POST -H "X-Clave: $CLAVE" "https://$PROYECTO.pages.dev/api/generar" -o prueba.json -w "HTTP %{http_code}\n"
+          curl -s -X POST -H "X-Clave: $CLAVE" "https://$PROYECTO.pages.dev/api/generar?avisar=1" -o prueba.json -w "HTTP %{http_code}\n"
           echo "=== Estado por fuente"; jq '.estado' prueba.json || cat prueba.json
           echo "=== Texto del informe"; jq -r '.texto' prueba.json

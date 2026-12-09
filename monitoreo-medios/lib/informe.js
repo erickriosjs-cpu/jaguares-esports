@@ -48,7 +48,17 @@ const ORDEN_SECCIONES = ['El Papa', 'Internacionales', 'La prensa', 'Confidencia
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const MAX_BYTES_FEED = 400000; // recorte para no gastar CPU de más
-const VENTANA_HORAS = 30; // noticias de las últimas ~30 horas
+const HORA_NI = 6 * 3600 * 1000;
+// Turnos: el matutino toma noticias publicadas desde las 00:00 del día; el vespertino, desde las 6:00.
+// Nunca entran noticias de días anteriores.
+export const TURNOS = {
+  matutino: { nombre: 'matutino', desdeHora: 0 },
+  vespertino: { nombre: 'vespertino', desdeHora: 6 },
+};
+// Inicio del rango en milisegundos UTC para la fecha de Nicaragua.
+function inicioRango(fechaISO, horaNi) {
+  return Date.parse(fechaISO + 'T00:00:00Z') + HORA_NI + horaNi * 3600 * 1000;
+}
 
 // Nicaragua: UTC-6 todo el año.
 export function fechaNicaragua(ahora = new Date()) {
@@ -56,10 +66,10 @@ export function fechaNicaragua(ahora = new Date()) {
   return d.toISOString().slice(0, 10);
 }
 
-export function tituloInforme(fechaISO) {
+export function tituloInforme(fechaISO, turno = 'matutino') {
   const [a, m, d] = fechaISO.split('-').map(Number);
   const mes = MESES[m - 1];
-  return `*Informe de noticias nacionales e internacionales del ${d} de ${mes[0].toUpperCase() + mes.slice(1)}, ${a}*`;
+  return `*Resumen ${turno} de noticias nacionales e internacionales del ${d} de ${mes[0].toUpperCase() + mes.slice(1)}, ${a}*`;
 }
 
 // ---------- Limpieza de texto ----------
@@ -221,13 +231,19 @@ function parecidas(a, b) {
   return comun / Math.min(A.size, B.size) >= 0.6;
 }
 
-function seleccionar(f, items, ahora, yaElegidas) {
-  const limite = ahora - VENTANA_HORAS * 3600 * 1000;
+function seleccionar(f, items, rango, yaElegidas, excluirTitulos = []) {
+  // La Prensa solo publica la fecha (sin hora) en su portada: se exige que sea del mismo día.
+  const enRango = it => {
+    if (it.fecha == null) return false;
+    if (f.tipo === 'laprensa') return it.fecha >= rango.inicioDia && it.fecha <= rango.hasta;
+    return it.fecha >= rango.desde && it.fecha <= rango.hasta + 15 * 60 * 1000;
+  };
   const ruido = /(hor[oó]scopo|receta|loter[ií]a|resultados del sorteo|qu[eé] ver en|en vivo:|minuto a minuto|EN VIVO|cartelera)/i;
   let candidatos = items.filter(it => it.titulo && it.link
     && !(f.excluir && f.excluir.test(it.link))
     && !ruido.test(it.titulo)
-    && (f.tipo === 'laprensa' || it.fecha == null || it.fecha >= limite));
+    && enRango(it)
+    && !excluirTitulos.some(t => parecidas(t, it.titulo)));
   if (f.id === 'papa') {
     const papa = candidatos.filter(it => /(papa|pont[ií]fice|le[oó]n xiv|santo padre|[aá]ngelus|vaticano)/i.test(it.titulo + ' ' + it.bajada));
     if (papa.length) candidatos = papa;
@@ -259,8 +275,8 @@ function seleccionar(f, items, ahora, yaElegidas) {
 }
 
 // ---------- Armado ----------
-export function armarTexto(fechaISO, secciones) {
-  const partes = [tituloInforme(fechaISO)];
+export function armarTexto(fechaISO, secciones, turno = 'matutino') {
+  const partes = [tituloInforme(fechaISO, turno)];
   for (const nombre of ORDEN_SECCIONES) {
     const lista = secciones[nombre];
     if (!lista || !lista.length) continue;
@@ -271,21 +287,24 @@ export function armarTexto(fechaISO, secciones) {
   return partes.join('\n\n').replace(RE_EMOJI, '').replace(RE_URL, '').replace(/[ \t]+\n/g, '\n').trim() + '\n';
 }
 
-export async function generarInforme(ahora = new Date()) {
+// turno: 'matutino' | 'vespertino'. excluirTitulos: titulares ya enviados hoy (para no repetir).
+export async function generarInforme(ahora = new Date(), turno = 'matutino', excluirTitulos = []) {
   const fecha = fechaNicaragua(ahora);
+  const t = TURNOS[turno] || TURNOS.matutino;
+  const rango = { inicioDia: inicioRango(fecha, 0), desde: inicioRango(fecha, t.desdeHora), hasta: ahora.getTime() };
   const resultados = await Promise.all(FUENTES.map(leerFuente));
   const secciones = {};
   const elegidasTodas = [];
   const estado = [];
   FUENTES.forEach((f, i) => {
     const r = resultados[i];
-    const elegidas = seleccionar(f, r.items, ahora.getTime(), elegidasTodas);
+    const elegidas = seleccionar(f, r.items, rango, elegidasTodas, excluirTitulos);
     elegidasTodas.push(...elegidas);
     (secciones[f.seccion] ||= []).push(...elegidas);
     estado.push({ fuente: f.nombre, url: r.url, leidas: r.items.length, elegidas: elegidas.length, errores: r.errores });
   });
-  const texto = armarTexto(fecha, secciones);
-  // Los enlaces se guardan aparte (para revisar en la página), nunca en el texto a copiar.
+  const texto = armarTexto(fecha, secciones, t.nombre);
+  // Los enlaces se guardan aparte, nunca en el texto a copiar.
   const noticias = elegidasTodas.map(n => ({ titulo: n.titulo, fuente: n.fuente, link: n.link }));
-  return { fecha, texto, noticias, estado, total: elegidasTodas.length };
+  return { fecha, turno: t.nombre, texto, noticias, estado, total: elegidasTodas.length };
 }
