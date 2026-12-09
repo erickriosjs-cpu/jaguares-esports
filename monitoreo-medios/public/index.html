@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de noticias</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14324a">
+<style>
+  :root { --azul: #14324a; --verde: #1f7a4d; --gris: #5b6773; --fondo: #f3f5f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: #1c2530; }
+  header { background: var(--azul); color: #fff; padding: 16px 20px; }
+  header h1 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+  header p { margin: 4px 0 0; font-size: .85rem; opacity: .8; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .barra { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  button, select { font: inherit; border-radius: 10px; border: 0; padding: 12px 18px; cursor: pointer; }
+  #copiar { background: var(--verde); color: #fff; font-weight: 600; font-size: 1.05rem; flex: 1 1 180px; }
+  #compartir { background: #fff; color: var(--azul); border: 1px solid #c9d2db; flex: 1 1 140px; }
+  select { background: #fff; border: 1px solid #c9d2db; padding: 11px 12px; flex: 1 1 160px; }
+  #aviso { min-height: 1.3em; font-size: .9rem; color: var(--verde); margin: 0 0 8px; }
+  #texto { background: #fff; border-radius: 12px; padding: 18px; white-space: pre-wrap; word-wrap: break-word;
+           font-size: .97rem; line-height: 1.45; box-shadow: 0 1px 3px rgba(0,0,0,.08); min-height: 200px; }
+  .meta { color: var(--gris); font-size: .8rem; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Informe de noticias nacionales e internacionales</h1>
+  <p>Se prepara todos los días a las 6:00 a. m. (hora de Nicaragua)</p>
+</header>
+<main>
+  <div class="barra">
+    <button id="copiar" type="button">Copiar texto</button>
+    <button id="compartir" type="button">Enviar por WhatsApp</button>
+    <select id="historial" aria-label="Informes anteriores"></select>
+  </div>
+  <p id="aviso" role="status"></p>
+  <div id="texto">Cargando...</div>
+  <p class="meta" id="meta"></p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+let textoActual = '';
+
+function etiquetaFecha(f) { const [a, m, d] = f.split('-').map(Number); return `${d} de ${MESES[m-1]} de ${a}`; }
+
+async function cargar(fecha) {
+  $('#texto').textContent = 'Cargando...';
+  const r = await fetch('/api/informes/' + (fecha || 'ultimo'));
+  if (!r.ok) { $('#texto').textContent = 'Todavía no hay informe para esta fecha.'; textoActual = ''; return; }
+  const d = await r.json();
+  textoActual = d.texto;
+  $('#texto').textContent = d.texto;
+  $('#meta').textContent = 'Generado: ' + new Date(d.creado.replace(' ', 'T') + 'Z').toLocaleString('es-NI', { timeZone: 'America/Managua' });
+  if (!fecha) $('#historial').value = d.fecha;
+}
+
+async function cargarHistorial() {
+  const r = await fetch('/api/informes');
+  const fechas = r.ok ? await r.json() : [];
+  $('#historial').innerHTML = fechas.map(f => `<option value="${f}">${etiquetaFecha(f)}</option>`).join('');
+}
+
+async function copiar() {
+  if (!textoActual) return;
+  try { await navigator.clipboard.writeText(textoActual); }
+  catch {
+    const t = document.createElement('textarea'); t.value = textoActual; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove();
+  }
+  $('#aviso').textContent = 'Texto copiado. Ya puedes pegarlo en WhatsApp.';
+  setTimeout(() => $('#aviso').textContent = '', 4000);
+}
+
+$('#copiar').onclick = copiar;
+$('#compartir').onclick = () => {
+  if (!textoActual) return;
+  if (navigator.share) navigator.share({ text: textoActual }).catch(() => {});
+  else location.href = 'https://wa.me/?text=' + encodeURIComponent(textoActual);
+};
+$('#historial').onchange = e => cargar(e.target.value);
+
+cargarHistorial().then(() => cargar());
+</script>
+</body>
+</html>

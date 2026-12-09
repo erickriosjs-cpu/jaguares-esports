@@ -1,0 +1,69 @@
+# Publica el Monitoreo de medios (carpeta monitoreo-medios/) en Cloudflare:
+# página + API en Pages (proyecto monitoreo-medios), base D1 monitoreo-medios,
+# y el Worker con Cron Trigger diario (12:00 UTC = 6:00 a. m. Nicaragua) cuando ACTIVAR_CRON es "si".
+name: Publicar Monitoreo de medios
+
+on:
+  push:
+    branches: [claude/project-thread-9n4qio]
+    paths: ['monitoreo-medios/**', '.github/workflows/publicar-monitoreo.yml']
+  workflow_dispatch:
+
+concurrency: publicar-monitoreo
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+      PROYECTO: monitoreo-medios
+      D1_NOMBRE: monitoreo-medios
+      ACTIVAR_CRON: "no"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prueba de formato (sin red)
+        run: node monitoreo-medios/pruebas/prueba-formato.mjs
+      - name: Crear el proyecto de Pages (solo la primera vez)
+        run: npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
+      - name: Preparar la base D1
+        run: |
+          DB_ID=$(npx --yes wrangler@4 d1 list --json | jq -r --arg n "$D1_NOMBRE" '.[] | select(.name == $n) | .uuid')
+          if [ -z "$DB_ID" ]; then
+            npx --yes wrangler@4 d1 create "$D1_NOMBRE"
+            DB_ID=$(npx --yes wrangler@4 d1 list --json | jq -r --arg n "$D1_NOMBRE" '.[] | select(.name == $n) | .uuid')
+          fi
+          echo "DB_ID=$DB_ID" >> "$GITHUB_ENV"
+          npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --file monitoreo-medios/migrations/0001_esquema.sql
+          CLAVE=$(openssl rand -hex 24); TEMA="informe-noticias-$(openssl rand -hex 6)"
+          npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --command \
+            "INSERT OR IGNORE INTO config (clave, valor) VALUES ('clave_generar', '$CLAVE'), ('ntfy_tema', '$TEMA'), ('url_pagina', 'https://$PROYECTO.pages.dev/');"
+      - name: Armar la carpeta de publicación
+        run: |
+          mkdir -p build/functions/_lib build/worker/worker build/worker/lib
+          cp -r monitoreo-medios/functions/api build/functions/
+          cp monitoreo-medios/lib/*.js build/functions/_lib/
+          cp -r monitoreo-medios/public build/public
+          sed "s/REEMPLAZAR_CON_EL_ID_DE_D1/$DB_ID/" monitoreo-medios/wrangler.example.toml > build/wrangler.toml
+          cp monitoreo-medios/lib/*.js build/worker/lib/
+          cp monitoreo-medios/worker/index.js build/worker/worker/
+          sed -e "s/REEMPLAZAR_CON_EL_ID_DE_D1/$DB_ID/" -e 's|main = "index.js"|main = "worker/index.js"|' monitoreo-medios/worker/wrangler.example.toml > build/worker/wrangler.toml
+      - name: Publicar la página
+        working-directory: build
+        run: npx --yes wrangler@4 pages deploy public --project-name "$PROYECTO" --branch main --commit-dirty=true
+      - name: Publicar el Worker diario (6:00 a. m.)
+        if: env.ACTIVAR_CRON == 'si'
+        working-directory: build/worker
+        run: npx --yes wrangler@4 deploy
+      - name: Informe de prueba
+        run: |
+          sleep 25
+          CLAVE=$(npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --json --command "SELECT valor FROM config WHERE clave='clave_generar'" | jq -r '.[0].results[0].valor')
+          echo "::add-mask::$CLAVE"
+          curl -s -X POST -H "X-Clave: $CLAVE" "https://$PROYECTO.pages.dev/api/generar" -o prueba.json -w "HTTP %{http_code}\n"
+          echo "=== Estado por fuente"; jq '.estado' prueba.json || cat prueba.json
+          echo "=== Texto del informe"; jq -r '.texto' prueba.json
+          echo "=== Canal ntfy"; npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --json --command "SELECT valor FROM config WHERE clave='ntfy_tema'" | jq -r '.[0].results[0].valor'
