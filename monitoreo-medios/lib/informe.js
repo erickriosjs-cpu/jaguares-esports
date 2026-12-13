@@ -15,7 +15,7 @@ export const FUENTES = [
     id: 'infobae', nombre: 'Infobae', seccion: 'Internacionales', cantidad: 4, tipo: 'bing', ordenar: 'relevancia',
     urls: [bing('site:infobae.com/america'), bing('site:infobae.com')],
     incluir: /infobae\.com\/(america\/(mundo|america-latina|venezuela|eeuu|estados-unidos|politica)|estados-unidos|venezuela|cuba)\//i,
-    excluir: /\/(agencias|deportes|entretenimiento|teleshow|tendencias|salud|cultura|tecno|tecnologia|gastronomia|recetas|horoscopo|estilo|moda|turismo|espacio-no-editorial|parati|que-puedes-ver|mascotas|ciencia|virales|movant|educacion|autos|lifestyle|wapo|fotos|video|economia|sociedad)\//i,
+    excluir: /\/(deportes|entretenimiento|teleshow|tendencias|salud|cultura|tecno|tecnologia|gastronomia|recetas|horoscopo|estilo|moda|turismo|espacio-no-editorial|parati|que-puedes-ver|mascotas|ciencia|virales|movant|educacion|autos|lifestyle|wapo|fotos|video|economia|sociedad)\//i,
     bajadaMax: 400,
   },
   {
@@ -220,7 +220,7 @@ async function leerFuente(f) {
 const DURAS = /\b(trump|biden|rubio|vance|casa blanca|washington|congreso|senado|gobierno|president[ea]|canciller|ministr[oa]|elecciones|guerra|ataque|misil|militar|ej[eé]rcito|otan|onu|sanciones|r[eé]gimen|dictadura|rusia|putin|ucrania|zelensky|ir[aá]n|israel|gaza|hamas|hezbol|l[ií]bano|china|taiw[aá]n|venezuela|maduro|delcy|machado|cuba|nicaragua|ortega|murillo|honduras|guatemala|salvador|bukele|costa rica|panam[aá]|colombia|petro|m[eé]xico|sheinbaum|brasil|lula|argentina|milei|papa|vaticano|migrantes|deport|frontera|arancel|cia|fbi|narco|c[aá]rtel|terroris)/gi;
 const BLANDAS = /\b(mariposa|receta|hor[oó]scopo|famos|celebridad|actriz|actor|cantante|pel[ií]cula|serie|netflix|f[uú]tbol|mundial|nba|mlb|gol|moda|belleza|dieta|estudio revela|cient[ií]fic|asteroide|planeta|mascota|perro|gato|viral|tiktok|recompra|bolsa|acciones|nvidia|vikingo|arque[oó]log|c[oó]mic|hollywood|m[uú]sic|tigre|zool[oó]gico|temporal|tormenta|lluvias?|inundaci|clima|sismo|terremoto|hurac[aá]n|accidente|incendio forestal)/i;
 // Solo noticias políticas (pedido del usuario): debe mencionar instituciones, cargos, conflictos o actores políticos.
-const POLITICA = /\b(gobiern|gobernante|president[ea]|vicepresident|mandatari|canciller|ministr|elecci|electoral|votaci|congres|senad|parlament|asamblea|diputad|legislat|partido|oposici|opositor|r[eé]gimen|dictadur|dictador|sanci[oó]n|sanciones|diplom|embajad|cumbre|tratado|negociaci|guerra|bombarde|ataque|ofensiva|misil|militar|ej[eé]rcito|fuerzas armadas|otan|onu|uni[oó]n europea|casa blanca|kremlin|pent[aá]gono|cia|trump|biden|rubio|vance|putin|zelensky|netanyahu|maduro|delcy|machado|urrutia|ortega|murillo|bukele|petro|sheinbaum|lula|milei|noboa|hamas|hezbol|hut[ií]es|terroris|golpe de estado|protesta|manifestaci|exiliad|exilio|desnacionaliz|pres[oa]s? pol[ií]tic|persecuci|represi|derechos humanos|polic[ií]a|alcald|funcionari|estatal|del estado|aduana|migra|deport|arancel|soberan|constituci|decreto|tribunal|fiscal[ií]a|corte suprema|obispos|episcopal|cancillería)/i;
+const POLITICA = /\b(gobiern|gobernante|president[ea]|vicepresident|mandatari|canciller|ministr|elecci|electoral|votaci|congres|senad|parlament|asamblea|diputad|legislat|partido|oposici|opositor|r[eé]gimen|dictadur|dictador|sanci[oó]n|sanciones|diplom|embajad|cumbre|tratado|negociaci|guerra|bombarde|ataque|ofensiva|misil|militar|ej[eé]rcito|fuerzas armadas|otan|onu|uni[oó]n europea|casa blanca|kremlin|pent[aá]gono|cia|trump|biden|rubio|vance|putin|zelensky|netanyahu|maduro|delcy|machado|urrutia|ortega|murillo|bukele|petro|sheinbaum|lula|milei|noboa|hamas|hezbol|hut[ií]es|terroris|golpe de estado|protesta|manifestaci|exiliad|exilio|desnacionaliz|pres[oa]s? pol[ií]tic|persecuci|represi|derechos humanos|polic[ií]a|alcald|funcionari|estatal|del estado|aduana|migra|deport|arancel|soberan|constituci|decreto|tribunal|fiscal[ií]a|corte suprema|obispos|episcopal|cancillería|reforma|penal|ley |leyes|captura|orden de arresto|detenid|encarcel|cárcel|carcel|prisi[oó]n|acusad|juicio|condena)/i;
 const OPINION = /\/(opinion|opiniones|columnistas?|columna|editorial|editoriales|blogs?|tribuna|analisis-y-opinion)\//i;
 export function esPolitica(it) {
   const t = it.titulo + ' ' + (it.bajada || '');
@@ -318,10 +318,15 @@ export function armarTexto(fechaISO, secciones, turno = 'matutino') {
 }
 
 // turno: 'matutino' | 'vespertino'. excluirTitulos: titulares ya enviados hoy (para no repetir).
-export async function generarInforme(ahora = new Date(), turno = 'matutino', excluirTitulos = []) {
+// opciones.matutinoDesdeVespertino: el matutino toma también lo publicado desde las 4:00 p. m. del día anterior.
+export async function generarInforme(ahora = new Date(), turno = 'matutino', excluirTitulos = [], opciones = {}) {
   const fecha = fechaNicaragua(ahora);
   const t = TURNOS[turno] || TURNOS.matutino;
   const rango = { inicioDia: inicioRango(fecha, 0), desde: inicioRango(fecha, t.desdeHora), hasta: ahora.getTime() };
+  if (t.nombre === 'matutino' && opciones.matutinoDesdeVespertino) {
+    rango.desde = inicioRango(fecha, 0) - 8 * 3600 * 1000;   // 16:00 del día anterior
+    rango.inicioDia = inicioRango(fecha, 0) - 24 * 3600 * 1000; // notas fechadas solo por día: desde ayer
+  }
   const resultados = await Promise.all(FUENTES.map(leerFuente));
   const secciones = {};
   const elegidasTodas = [];

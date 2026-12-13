@@ -14,13 +14,20 @@ export function turnoPorHora(ahora = new Date()) {
 export async function generarYGuardar(env, { turno, avisar = true, guardar = true, ahora = new Date() } = {}) {
   turno = turno || turnoPorHora(ahora);
   let excluir = [];
+  const desdeVespertino = (await obtenerConfig(env.DB, 'matutino_desde')) === 'vespertino';
+  if (turno === 'matutino' && desdeVespertino) {
+    // No repetir lo que ya salió en el vespertino de ayer.
+    const ayer = new Date(ahora.getTime() - 30 * 3600 * 1000).toISOString().slice(0, 10);
+    const pm = await env.DB.prepare('SELECT datos FROM reportes WHERE id = ?').bind(`${ayer}-vespertino`).first();
+    if (pm) { try { excluir = JSON.parse(pm.datos).noticias.map(n => n.titulo); } catch {} }
+  }
   if (turno === 'vespertino') {
     // No repetir lo que ya salió en el matutino del mismo día.
     const fechaNi = new Date(ahora.getTime() - 6 * 3600 * 1000).toISOString().slice(0, 10);
     const am = await env.DB.prepare('SELECT datos FROM reportes WHERE id = ?').bind(`${fechaNi}-matutino`).first();
     if (am) { try { excluir = JSON.parse(am.datos).noticias.map(n => n.titulo); } catch {} }
   }
-  const inf = await generarInforme(ahora, turno, excluir);
+  const inf = await generarInforme(ahora, turno, excluir, { matutinoDesdeVespertino: desdeVespertino });
   if (guardar) await env.DB.prepare('INSERT OR REPLACE INTO reportes (id, fecha, turno, texto, datos, creado) VALUES (?, ?, ?, ?, ?, datetime(\'now\'))')
     .bind(`${inf.fecha}-${inf.turno}`, inf.fecha, inf.turno, inf.texto, JSON.stringify({ noticias: inf.noticias, estado: inf.estado }))
     .run();

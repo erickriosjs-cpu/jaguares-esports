@@ -15,3 +15,6 @@ const ok = am.texto.includes('Madrugada') && !am.texto.includes('Ayer') && !am.t
   && pm.texto.includes('Mediodia') && !pm.texto.includes('Madrugada') && !pm.texto.includes('Ayer') && am.fecha === hoy;
 if (!ok) { console.error('FALLA: filtro por turno'); process.exit(1); }
 console.log('OK: rangos por turno');
+const am2 = await generarInforme(new Date('2026-12-09T12:00:00Z'), 'matutino', [], { matutinoDesdeVespertino: true });
+if (!am2.texto.includes('Ayer noche') || am2.texto.includes('Mediodia')) { console.error('FALLA: matutino desde el vespertino'); process.exit(1); }
+console.log('OK: matutino desde las 4 p. m. de ayer');
