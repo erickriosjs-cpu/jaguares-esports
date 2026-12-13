@@ -15,3 +15,4 @@ if (esOpinion({ titulo: 'Noticia', link: 'https://www.laprensani.com/2026/12/08/
 if (mal) process.exit(1);
 console.log('OK: filtro político y de opinión');
 for (const t of ['Un tigre tiene en vilo a la India: desplegaron militares', 'Fuerte temporal en Asunción: ocho muertos']) if (esPolitica({ titulo: t, bajada: '' })) { console.error('FALLA:', t); process.exit(1); }
+if (esPolitica({ titulo: 'La advertencia de Byron Bonilla al Managua FC para el partido de vuelta de la final', bajada: 'Los Leones Azules ganaron en el Estadio Independencia' })) { console.error('FALLA: deporte'); process.exit(1); }
