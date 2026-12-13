@@ -28,7 +28,7 @@ export async function onRequest({ request, env, params }) {
     if (!clave || request.headers.get('X-Clave') !== clave) return json({ error: 'No autorizado' }, 401);
     const u = new URL(request.url);
     const turno = ['matutino', 'vespertino'].includes(u.searchParams.get('turno')) ? u.searchParams.get('turno') : undefined;
-    const r = await generarYGuardar(env, { turno, avisar: u.searchParams.get('avisar') === '1' });
+    const r = await generarYGuardar(env, { turno, avisar: u.searchParams.get('avisar') === '1', guardar: u.searchParams.get('guardar') !== '0' });
     return json({ id: `${r.fecha}-${r.turno}`, total: r.total, aviso: r.aviso, estado: r.estado, texto: r.texto });
   }
   return json({ error: 'No encontrado' }, 404);

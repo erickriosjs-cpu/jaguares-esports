@@ -257,13 +257,23 @@ function seleccionar(f, items, rango, yaElegidas, excluirTitulos = []) {
     return it.fecha >= rango.desde && it.fecha <= rango.hasta + 15 * 60 * 1000;
   };
   const ruido = /(^video:|^fotos:|^en fotos|hor[oó]scopo|receta|loter[ií]a|resultados del sorteo|qu[eé] ver en|en vivo:|minuto a minuto|EN VIVO|cartelera)/i;
-  let candidatos = items.filter(it => it.titulo && it.link
-    && !(f.excluir && f.excluir.test(it.link))
-    && !ruido.test(it.titulo)
-    && enRango(it)
-    && !esOpinion(it)
-    && (f.id === 'papa' || esPolitica(it))
-    && !excluirTitulos.some(t => parecidas(t, it.titulo)));
+  // Motivo de descarte de cada noticia (se guarda en el estado para diagnosticar).
+  const motivo = it => {
+    if (!it.titulo || !it.link) return 'sin datos';
+    if ((f.excluir && f.excluir.test(it.link)) || ruido.test(it.titulo)) return 'sección excluida';
+    if (!enRango(it)) return 'fuera de horario';
+    if (esOpinion(it)) return 'opinión';
+    if (f.id !== 'papa' && !esPolitica(it)) return 'no política';
+    if (excluirTitulos.some(t => parecidas(t, it.titulo))) return 'ya enviada';
+    return '';
+  };
+  const descartes = {};
+  let candidatos = items.filter(it => {
+    const m = motivo(it);
+    if (m) (descartes[m] ||= []).push(it.titulo.slice(0, 90));
+    return !m;
+  });
+  seleccionar.ultimosDescartes = descartes;
   if (f.id === 'papa') {
     const papa = candidatos.filter(it => /(papa|pont[ií]fice|le[oó]n xiv|santo padre|[aá]ngelus|vaticano)/i.test(it.titulo + ' ' + it.bajada));
     if (papa.length) candidatos = papa;
@@ -321,7 +331,8 @@ export async function generarInforme(ahora = new Date(), turno = 'matutino', exc
     const elegidas = seleccionar(f, r.items, rango, elegidasTodas, excluirTitulos);
     elegidasTodas.push(...elegidas);
     (secciones[f.seccion] ||= []).push(...elegidas);
-    estado.push({ fuente: f.nombre, url: r.url, leidas: r.items.length, elegidas: elegidas.length, errores: r.errores });
+    const descartes = Object.fromEntries(Object.entries(seleccionar.ultimosDescartes || {}).map(([k, v]) => [k, { total: v.length, ejemplos: v.slice(0, 4) }]));
+    estado.push({ fuente: f.nombre, url: r.url, leidas: r.items.length, elegidas: elegidas.length, errores: r.errores, descartes });
   });
   const texto = armarTexto(fecha, secciones, t.nombre);
   // Los enlaces se guardan aparte, nunca en el texto a copiar.

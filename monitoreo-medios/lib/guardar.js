@@ -11,7 +11,7 @@ export function turnoPorHora(ahora = new Date()) {
 }
 
 // Genera el informe del turno, lo guarda (reemplaza el mismo turno del día) y avisa.
-export async function generarYGuardar(env, { turno, avisar = true, ahora = new Date() } = {}) {
+export async function generarYGuardar(env, { turno, avisar = true, guardar = true, ahora = new Date() } = {}) {
   turno = turno || turnoPorHora(ahora);
   let excluir = [];
   if (turno === 'vespertino') {
@@ -21,10 +21,10 @@ export async function generarYGuardar(env, { turno, avisar = true, ahora = new D
     if (am) { try { excluir = JSON.parse(am.datos).noticias.map(n => n.titulo); } catch {} }
   }
   const inf = await generarInforme(ahora, turno, excluir);
-  await env.DB.prepare('INSERT OR REPLACE INTO reportes (id, fecha, turno, texto, datos, creado) VALUES (?, ?, ?, ?, ?, datetime(\'now\'))')
+  if (guardar) await env.DB.prepare('INSERT OR REPLACE INTO reportes (id, fecha, turno, texto, datos, creado) VALUES (?, ?, ?, ?, ?, datetime(\'now\'))')
     .bind(`${inf.fecha}-${inf.turno}`, inf.fecha, inf.turno, inf.texto, JSON.stringify({ noticias: inf.noticias, estado: inf.estado }))
     .run();
-  const aviso = avisar ? await enviarAviso(env, inf) : 'no solicitado';
+  const aviso = avisar && guardar ? await enviarAviso(env, inf) : 'no solicitado';
   return { ...inf, aviso };
 }
 
