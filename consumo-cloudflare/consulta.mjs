@@ -37,7 +37,7 @@ for (const s of scripts || []) {
     const j = await r.json(); out.rest.crons[s.id] = { status: r.status, result: j.result, errors: j.errors };
   } catch (e) { out.rest.crons[s.id] = { error: String(e) }; }
 }
-const proyectos = await rest('pages', `/accounts/${A}/pages/projects?per_page=100`);
+const proyectos = await rest('pages', `/accounts/${A}/pages/projects`);
 out.rest.despliegues = {};
 for (const p of proyectos || []) {
   const lista = [];
