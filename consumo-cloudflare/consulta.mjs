@@ -57,6 +57,8 @@ await rest('r2', `/accounts/${A}/r2/buckets`);
 const consultas = {
   workers: `query($a:String!,$desde:Date!,$hasta:Date!){viewer{accounts(filter:{accountTag:$a}){workersInvocationsAdaptive(limit:10000,filter:{date_geq:$desde,date_leq:$hasta}){sum{requests errors subrequests} quantiles{cpuTimeP50 cpuTimeP99} dimensions{date scriptName}}}}}`,
   pagesFunctions: `query($a:String!,$desde:Date!,$hasta:Date!){viewer{accounts(filter:{accountTag:$a}){pagesFunctionsInvocationsAdaptiveGroups(limit:10000,filter:{date_geq:$desde,date_leq:$hasta}){sum{requests errors} dimensions{date scriptName}}}}}`,
+  workersCron: `query($a:String!,$desde:Date!,$hasta:Date!){viewer{accounts(filter:{accountTag:$a}){workersInvocationsScheduled(limit:1000,filter:{date_geq:$desde,date_leq:$hasta}){scriptName cron status cpuTimeUs datetime}}}}`,
+  workersOverview: `query($a:String!,$desde:Date!,$hasta:Date!){viewer{accounts(filter:{accountTag:$a}){workersOverviewRequestsAdaptiveGroups(limit:10000,filter:{date_geq:$desde,date_leq:$hasta}){sum{requests} dimensions{date}}}}}`,
   d1: `query($a:String!,$desde:Date!,$hasta:Date!){viewer{accounts(filter:{accountTag:$a}){d1AnalyticsAdaptiveGroups(limit:10000,filter:{date_geq:$desde,date_leq:$hasta}){sum{readQueries writeQueries rowsRead rowsWritten} dimensions{date databaseId}}}}}`,
   d1Almacen: `query($a:String!,$desde:Date!,$hasta:Date!){viewer{accounts(filter:{accountTag:$a}){d1StorageAdaptiveGroups(limit:10000,filter:{date_geq:$desde,date_leq:$hasta}){max{databaseSizeBytes} dimensions{date databaseId}}}}}`,
 };
@@ -66,5 +68,11 @@ for (const [k, q] of Object.entries(consultas)) {
     if (j && !j.errors) break;
   }
 }
+out.gql.workersDiario = {};
+for (let n = 0; n <= 30; n++) {
+  const j = await gql('tmp', consultas.workers, { a: A, desde: d(n), hasta: d(n) });
+  out.gql.workersDiario[d(n)] = j?.data?.viewer?.accounts?.[0]?.workersInvocationsAdaptive || j?.errors;
+}
+delete out.gql.tmp;
 writeFileSync('salida.json', JSON.stringify(out));
 console.log('listo', Object.keys(out.rest), Object.keys(out.gql));
