@@ -1,0 +1,31 @@
+# Lee el consumo de la cuenta de Cloudflare (solo lectura) para el dashboard de cupos.
+# El resultado se cifra con una llave pública antes de salir al registro, porque el repo es público.
+name: Consumo de Cloudflare (solo lectura)
+
+on:
+  push:
+    branches: [claude/project-thread-rvqlzd]
+    paths: ['consumo-cloudflare/**', '.github/workflows/consumo-cloudflare.yml']
+  workflow_dispatch:
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Consultar la API
+        run: node consumo-cloudflare/consulta.mjs
+      - name: Cifrar y mostrar
+        run: |
+          openssl rand -hex 32 > clave.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in salida.json -out salida.enc -pass file:clave.txt
+          openssl pkeyutl -encrypt -pubin -inkey consumo-cloudflare/llave-publica.pem -in clave.txt -out clave.enc
+          echo "CLAVE_INICIO"; base64 -w0 clave.enc; echo; echo "CLAVE_FIN"
+          echo "DATOS_INICIO"; base64 -w0 salida.enc; echo; echo "DATOS_FIN"
+          rm -f clave.txt salida.json
