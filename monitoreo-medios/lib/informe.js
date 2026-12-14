@@ -113,7 +113,7 @@ function cerrarBajada(s) {
   return fin > s.length * 0.4 ? s.slice(0, fin + 1) : s;
 }
 
-function recortar(s, max) {
+export function recortar(s, max) {
   if (s.length <= max) return s;
   // corta en el último fin de oración dentro del límite; si no hay, en un espacio
   const trozo = s.slice(0, max);
@@ -194,7 +194,7 @@ function linkReal(link) {
   try { return decodeURIComponent(m[1]); } catch { return link; }
 }
 
-async function leerFuente(f) {
+export async function leerFuente(f) {
   const errores = [];
   for (const url of f.urls) {
     try {
@@ -222,6 +222,7 @@ const BLANDAS = /\b(mariposa|receta|hor[oó]scopo|famos|celebridad|actriz|actor|
 // Solo noticias políticas (pedido del usuario): debe mencionar instituciones, cargos, conflictos o actores políticos.
 const POLITICA = /\b(gobiern|gobernante|president[ea]|vicepresident|mandatari|canciller|ministr|elecci|electoral|votaci|congres|senad|parlament|asamblea|diputad|legislat|partido pol[ií]tico|partido de gobierno|oposici|opositor|r[eé]gimen|dictadur|dictador|sanci[oó]n|sanciones|diplom|embajad|cumbre|tratado|negociaci|guerra|bombarde|ataque|ofensiva|misil|militar|ej[eé]rcito|fuerzas armadas|otan|onu|uni[oó]n europea|casa blanca|kremlin|pent[aá]gono|cia|trump|biden|rubio|vance|putin|zelensky|netanyahu|maduro|delcy|machado|urrutia|ortega|murillo|bukele|petro|sheinbaum|lula|milei|noboa|hamas|hezbol|hut[ií]es|terroris|golpe de estado|protesta|manifestaci|exiliad|exilio|desnacionaliz|pres[oa]s? pol[ií]tic|persecuci|represi|derechos humanos|polic[ií]a|alcald|funcionari|estatal|del estado|aduana|migra|deport|arancel|soberan|constituci|decreto|tribunal|fiscal[ií]a|corte suprema|obispos|episcopal|cancillería|reforma|penal|ley |leyes|captura|orden de arresto|detenid|encarcel|cárcel|carcel|prisi[oó]n|acusad|juicio|condena)/i;
 const OPINION = /\/(opinion|opiniones|columnistas?|columna|editorial|editoriales|blogs?|tribuna|analisis-y-opinion)\//i;
+export const RUIDO = /(^video:|^fotos:|^en fotos|hor[oó]scopo|receta|loter[ií]a|resultados del sorteo|qu[eé] ver en|en vivo:|minuto a minuto|EN VIVO|cartelera)/i;
 export function esPolitica(it) {
   const t = it.titulo + ' ' + (it.bajada || '');
   return POLITICA.test(t) && !BLANDAS.test(it.titulo);
@@ -242,7 +243,7 @@ const PALABRAS_VACIAS = new Set('el la los las de del y en a un una que por con 
 function claves(t) {
   return new Set(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !PALABRAS_VACIAS.has(w)));
 }
-function parecidas(a, b) {
+export function parecidas(a, b) {
   const A = claves(a), B = claves(b);
   if (!A.size || !B.size) return false;
   let comun = 0; for (const w of A) if (B.has(w)) comun++;
@@ -256,7 +257,7 @@ function seleccionar(f, items, rango, yaElegidas, excluirTitulos = []) {
     if (f.tipo === 'laprensa' || it.soloDia) return it.fecha >= rango.inicioDia && it.fecha <= rango.hasta;
     return it.fecha >= rango.desde && it.fecha <= rango.hasta + 15 * 60 * 1000;
   };
-  const ruido = /(^video:|^fotos:|^en fotos|hor[oó]scopo|receta|loter[ií]a|resultados del sorteo|qu[eé] ver en|en vivo:|minuto a minuto|EN VIVO|cartelera)/i;
+  const ruido = RUIDO;
   // Motivo de descarte de cada noticia (se guarda en el estado para diagnosticar).
   const motivo = it => {
     if (!it.titulo || !it.link) return 'sin datos';

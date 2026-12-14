@@ -30,6 +30,7 @@ jobs:
           node monitoreo-medios/pruebas/prueba-formato.mjs
           node monitoreo-medios/pruebas/prueba-rango.mjs
           node monitoreo-medios/pruebas/prueba-politica.mjs
+          node monitoreo-medios/pruebas/prueba-ultimahora.mjs
       - name: Crear el proyecto de Pages (solo la primera vez)
         run: npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
       - name: Preparar la base D1
@@ -42,6 +43,7 @@ jobs:
           echo "DB_ID=$DB_ID" >> "$GITHUB_ENV"
           npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --file monitoreo-medios/migrations/0001_esquema.sql
           npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --file monitoreo-medios/migrations/0002_turnos.sql
+          npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --file monitoreo-medios/migrations/0003_ultima_hora.sql
           CLAVE=$(openssl rand -hex 24); TEMA="informe-noticias-$(openssl rand -hex 6)"
           npx --yes wrangler@4 d1 execute "$D1_NOMBRE" --remote --command \
             "INSERT OR IGNORE INTO config (clave, valor) VALUES ('clave_generar', '$CLAVE'), ('ntfy_tema', '$TEMA'), ('url_pagina', 'https://$PROYECTO.pages.dev/');"
