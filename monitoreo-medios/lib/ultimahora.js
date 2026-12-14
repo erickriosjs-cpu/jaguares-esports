@@ -5,6 +5,16 @@ import { obtenerConfig } from './guardar.js';
 const MAX_AVISOS_POR_RONDA = 6;
 const RE_EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}‍️]/gu;
 
+// Enlace limpio para abrir en el celular: sin parámetros de rastreo y con el dominio principal de RT.
+export function enlaceAbrir(link) {
+  try {
+    const u = new URL(link);
+    if (u.hostname === 'actualidad-rt.com' || u.hostname === 'www.actualidad-rt.com') u.hostname = 'actualidad.rt.com';
+    for (const k of [...u.searchParams.keys()]) if (/^utm_/i.test(k)) u.searchParams.delete(k);
+    return u.toString();
+  } catch { return link; }
+}
+
 export async function revisarUltimaHora(env) {
   const db = env.DB;
   const modo = (await obtenerConfig(db, 'ultima_modo')) || 'politica'; // politica | todas | nicaragua
@@ -60,7 +70,12 @@ export async function revisarUltimaHora(env) {
     const cuerpo = (x.titulo + (x.it.bajada ? '\n' + recortar(x.it.bajada, 220) : '')).replace(RE_EMOJI, '');
     const r = await fetch(`https://ntfy.sh/${encodeURIComponent(tema)}`, {
       method: 'POST',
-      headers: { Title: `Ultima hora - ${x.fuente}`, Click: x.link, Priority: 'default' },
+      headers: {
+        Title: `Ultima hora - ${x.fuente}`,
+        Click: enlaceAbrir(x.link),
+        Actions: `view, Abrir nota, ${enlaceAbrir(x.link)}`,
+        Priority: 'default',
+      },
       body: cuerpo,
     });
     if (r.ok) enviados++;

@@ -33,3 +33,7 @@ ronda = 2; await revisarUltimaHora(env);  // aparece una nota política nueva
 ronda = 2; await revisarUltimaHora(env);  // no se repite
 if (enviados.length !== 1 || !enviados[0].includes('Trump')) { console.error('FALLA: avisos', enviados); process.exit(1); }
 console.log('OK: última hora avisa solo lo nuevo y político');
+import { enlaceAbrir } from '../lib/ultimahora.js';
+const e = enlaceAbrir('https://actualidad-rt.com/actualidad/642621-enviado-putin?utm_source=rss&utm_medium=rss&utm_campaign=all');
+if (e !== 'https://actualidad.rt.com/actualidad/642621-enviado-putin') { console.error('FALLA enlace:', e); process.exit(1); }
+console.log('OK: enlace limpio');
