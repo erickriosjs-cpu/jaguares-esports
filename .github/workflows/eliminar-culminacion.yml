@@ -1,0 +1,42 @@
+# Revisa (y, si el archivo eliminar-culminacion/confirmado existe, elimina) el proyecto Pages culminacion-mkt-uam.
+name: Eliminar culminacion-mkt-uam
+
+on:
+  push:
+    branches: [claude/project-thread-62hwzu]
+    paths: ['eliminar-culminacion/**', '.github/workflows/eliminar-culminacion.yml']
+
+jobs:
+  proyecto:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CUENTA: f798ac7536f16723f6964f59a777f332
+      PROYECTO: culminacion-mkt-uam
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar el proyecto (solo lectura)
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CUENTA/pages/projects/$PROYECTO"
+          curl -s -H "Authorization: Bearer $CF_TOKEN" "$API" | jq '{success, errors, source: .result.source.type, repo: .result.source.config.repo_name, dominios: .result.domains, prod_d1: .result.deployment_configs.production.d1_databases, prod_kv: .result.deployment_configs.production.kv_namespaces, prod_r2: .result.deployment_configs.production.r2_buckets, prod_vars: (.result.deployment_configs.production.env_vars // {} | keys), creado: .result.created_on}'
+          curl -s -H "Authorization: Bearer $CF_TOKEN" "$API/deployments?per_page=1" | jq '{total: .result_info.total_count}'
+          curl -s -H "Authorization: Bearer $CF_TOKEN" "$API/domains" | jq '[.result[]? | .name]'
+      - name: Eliminar (solo si está confirmado)
+        if: hashFiles('eliminar-culminacion/confirmado') != ''
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CUENTA/pages/projects/$PROYECTO"
+          for d in $(curl -s -H "Authorization: Bearer $CF_TOKEN" "$API/domains" | jq -r '.result[]?.name'); do
+            curl -s -X DELETE -H "Authorization: Bearer $CF_TOKEN" "$API/domains/$d" | jq -c '{dominio: "'"$d"'", success}'
+          done
+          R=$(curl -s -X DELETE -H "Authorization: Bearer $CF_TOKEN" "$API")
+          echo "$R" | jq -c '{success, errors}'
+          if [ "$(echo "$R" | jq -r .success)" != "true" ]; then
+            echo "Borrando despliegues primero"
+            for i in $(seq 1 20); do
+              IDS=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "$API/deployments?per_page=25" | jq -r '.result[]?.id')
+              [ -z "$IDS" ] && break
+              for id in $IDS; do curl -s -X DELETE -H "Authorization: Bearer $CF_TOKEN" "$API/deployments/$id?force=true" | jq -c '{success}'; done
+            done
+            curl -s -X DELETE -H "Authorization: Bearer $CF_TOKEN" "$API" | jq -c '{success, errors}'
+          fi
+          curl -s -H "Authorization: Bearer $CF_TOKEN" "$API" | jq -c '{existe_aun: .success}'
