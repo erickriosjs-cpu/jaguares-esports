@@ -1,0 +1,31 @@
+# Publica la página de la casa en Praderas de Sandino (carpeta casa-praderas-sandino/) en Cloudflare Pages.
+name: Publicar casa Praderas de Sandino
+
+on:
+  push:
+    branches: [claude/project-thread-8yzfib]
+    paths: ['casa-praderas-sandino/**', '.github/workflows/publicar-casa-praderas.yml']
+  workflow_dispatch:
+
+concurrency: publicar-casa-praderas
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+      PROYECTO: casa-praderas-sandino
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Crear el proyecto de Pages (solo la primera vez)
+        run: npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch main || echo "El proyecto ya existe"
+      - name: Publicar
+        run: npx --yes wrangler@4 pages deploy casa-praderas-sandino --project-name "$PROYECTO" --branch main --commit-dirty=true
+      - name: Probar el sitio
+        run: |
+          sleep 20
+          curl -sf "https://$PROYECTO.pages.dev/" | grep -o "<title>.*</title>"

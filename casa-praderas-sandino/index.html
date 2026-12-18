@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa esquinera en venta · Praderas de Sandino, Quinta Etapa</title>
+<meta name="description" content="Casa esquinera modelo Segovia con terreno adicional en Residencial Praderas de Sandino, Quinta Etapa. 229.41 m² de terreno, 3 habitaciones, garaje para 2 vehículos. Libre de gravamen.">
+<meta property="og:title" content="Casa esquinera en venta · Praderas de Sandino">
+<meta property="og:description" content="Modelo Segovia con terreno adicional · 229.41 m² · 3 habitaciones · garaje para 2 vehículos · libre de gravamen.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#123f49">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio" aria-label="Inicio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v12H19v-8h-6v8H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <span>Casa 2G-6 <small>Praderas de Sandino</small></span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  <nav id="menu" class="menu">
+    <a href="#ficha">Ficha</a>
+    <a href="#espacios">Espacios</a>
+    <a href="#galeria">Galería</a>
+    <a href="#residencial">Residencial</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#contacto" class="btn btn-chico">Agendar visita</a>
+  </nav>
+</header>
+
+<main id="contenido">
+
+<!-- PORTADA -->
+<section class="portada" id="inicio">
+  <div class="portada-fotos" id="portadaFotos">
+    <img src="/img/fotos/20-1600.webp" alt="Fachada de la casa esquinera con jardín frontal" class="activa" fetchpriority="high">
+    <img data-src="/img/fotos/49-1600.webp" alt="Esquina de la casa con portón vehicular">
+    <img data-src="/img/fotos/68-1600.webp" alt="Sala principal">
+    <img data-src="/img/fotos/29-1600.webp" alt="Terreno adicional en la parte trasera">
+    <img data-src="/img/fotos/47-1600.webp" alt="Entrada peatonal con verja">
+  </div>
+  <div class="portada-velo"></div>
+  <div class="portada-texto">
+    <p class="etiqueta">En venta · Modelo Segovia</p>
+    <h1>Casa esquinera con terreno adicional</h1>
+    <p class="portada-lugar">Residencial Praderas de Sandino · Quinta Etapa</p>
+    <ul class="chips">
+      <li><b data-contar="229.41" data-dec="2">229.41</b> m² de terreno</li>
+      <li><b data-contar="3">3</b> habitaciones</li>
+      <li>Garaje para <b data-contar="2">2</b> vehículos</li>
+    </ul>
+    <div class="portada-acciones">
+      <a class="btn" href="#galeria">Ver las 64 fotos</a>
+      <a class="btn btn-claro" href="#contacto">Agendar visita</a>
+    </div>
+  </div>
+  <div class="portada-puntos" id="portadaPuntos" aria-hidden="true"></div>
+  <div class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Libre de gravamen</div>
+</section>
+
+<!-- FICHA -->
+<section class="seccion" id="ficha">
+  <div class="contenedor">
+    <p class="etiqueta">Ficha general del inmueble</p>
+    <h2>Datos clave y estado legal</h2>
+    <div class="ficha">
+      <div class="ficha-datos revelar">
+        <dl>
+          <div><dt>Modelo</dt><dd>Segovia</dd></div>
+          <div><dt>Casa</dt><dd>No. 2G-6</dd></div>
+          <div><dt>Tipo</dt><dd>Casa esquinera con terreno adicional</dd></div>
+          <div><dt>Garaje</dt><dd>Capacidad para 2 vehículos</dd></div>
+          <div><dt>Estado legal</dt><dd>Propiedad libre de gravamen, lista para traspaso inmediato</dd></div>
+          <div><dt>Ubicación</dt><dd>Intersección de La Cuesta El Plomo, 500 metros al oeste y 9 cuadras abajo, Residencial Praderas de Sandino, Quinta Etapa</dd></div>
+        </dl>
+      </div>
+      <div class="area revelar">
+        <h3>Área de terreno</h3>
+        <div class="area-num"><span id="areaValor">229.41</span> <span id="areaUnidad">m²</span></div>
+        <div class="interruptor" role="group" aria-label="Unidad de medida">
+          <button type="button" class="activo" data-unidad="m2" aria-pressed="true">Metros²</button>
+          <button type="button" data-unidad="v2" aria-pressed="false">Varas²</button>
+        </div>
+        <p class="area-nota">Equivale a <b id="areaOtra">235.39 varas cuadradas</b>.</p>
+        <div class="plano" aria-hidden="true">
+          <div class="plano-lote"><span>Terreno adicional</span></div>
+          <div class="plano-casa"><span>Casa</span></div>
+          <div class="plano-calle1">Calle</div>
+          <div class="plano-calle2">Calle</div>
+        </div>
+        <p class="area-nota chica">Esquema ilustrativo de la condición esquinera, no es un plano a escala.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPACIOS -->
+<section class="seccion seccion-oscura" id="espacios">
+  <div class="contenedor">
+    <p class="etiqueta">Distribución</p>
+    <h2>Recorre la casa por espacios</h2>
+    <p class="intro">Toca cada ambiente para ver sus fotos y lo que incluye.</p>
+    <div class="pestanas" role="tablist" aria-label="Espacios de la casa">
+      <button role="tab" aria-selected="true" aria-controls="p-interior" id="t-interior">Interior</button>
+      <button role="tab" aria-selected="false" aria-controls="p-exterior" id="t-exterior" tabindex="-1">Exterior y seguridad</button>
+      <button role="tab" aria-selected="false" aria-controls="p-terreno" id="t-terreno" tabindex="-1">Terreno adicional</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-interior" aria-labelledby="t-interior">
+      <div class="tarjetas">
+        <article class="tarjeta" data-fotos="68,34">
+          <img loading="lazy" src="/img/fotos/68-640.webp" alt="Sala principal">
+          <div><h3>Sala principal</h3><p>Dos tomacorrientes.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="42">
+          <img loading="lazy" src="/img/fotos/42-640.webp" alt="Cocina tipo pantry">
+          <div><h3>Cocina (pantry)</h3><p>Espacio de cocina integrado.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="37,35,38,39,41,36">
+          <img loading="lazy" src="/img/fotos/37-640.webp" alt="Habitación principal con aire acondicionado">
+          <div><h3>3 habitaciones</h3><p>Habitación principal con aire acondicionado. Cada habitación con 2 tomacorrientes.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="40">
+          <img loading="lazy" src="/img/fotos/40-640.webp" alt="Baño completo">
+          <div><h3>Baño completo</h3><p>División corrediza, área de ducha independiente, inodoro y lavamanos.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="05,04">
+          <img loading="lazy" src="/img/fotos/05-640.webp" alt="Área de lavado">
+          <div><h3>Área de lavado</h3><p>Independiente, equipada con lavandero.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="34">
+          <img loading="lazy" src="/img/fotos/34-640.webp" alt="Pasillo interior con cielo raso">
+          <div><h3>Cielo raso</h3><p>En toda la vivienda.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-exterior" aria-labelledby="t-exterior" hidden>
+      <div class="tarjetas">
+        <article class="tarjeta" data-fotos="49,48">
+          <img loading="lazy" src="/img/fotos/49-640.webp" alt="Portón vehicular">
+          <div><h3>Garaje para 2 vehículos</h3><p>Portón vehicular con área prevista para instalar motor eléctrico.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="47,23,50">
+          <img loading="lazy" src="/img/fotos/47-640.webp" alt="Acceso peatonal">
+          <div><h3>Accesos independientes</h3><p>Acceso vehicular y acceso peatonal principal por separado.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="53,54,55,15">
+          <img loading="lazy" src="/img/fotos/53-640.webp" alt="Muro perimetral">
+          <div><h3>Muro perimetral completo</h3><p>Vecinal y frontal.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="09,10,61">
+          <img loading="lazy" src="/img/fotos/09-640.webp" alt="Entrada principal">
+          <div><h3>Seguridad integrada</h3><p>Sistema de seguridad integrado y timbre instalado.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="20,57">
+          <img loading="lazy" src="/img/fotos/57-640.webp" alt="Fachada iluminada">
+          <div><h3>Iluminación y energía</h3><p>4 luces principales frontales y 4 tomacorrientes exteriores.</p></div>
+        </article>
+        <article class="tarjeta" data-fotos="13,11,19,14">
+          <img loading="lazy" src="/img/fotos/13-640.webp" alt="Jardín exterior">
+          <div><h3>Jardín exterior</h3><p>Áreas verdes al frente y al costado de la casa.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-terreno" aria-labelledby="t-terreno" hidden>
+      <div class="terreno">
+        <div class="comparar revelar" id="comparar" aria-label="Desliza para comparar dos vistas del terreno">
+          <img src="/img/fotos/44-1600.webp" alt="Terreno adicional visto desde la casa" loading="lazy">
+          <div class="comparar-arriba" id="compararArriba"><img src="/img/fotos/67-1600.webp" alt="Parte trasera de la casa vista desde el terreno" loading="lazy"></div>
+          <input type="range" min="0" max="100" value="50" id="compararRango" aria-label="Deslizar entre las dos vistas">
+          <span class="comparar-linea" id="compararLinea"></span>
+        </div>
+        <div class="terreno-texto">
+          <h3>Terreno adicional y condición esquinera</h3>
+          <p>La casa está en esquina y suma un terreno adicional cercado por el muro perimetral, con espacio libre para patio, jardín o futuras ampliaciones.</p>
+          <ul class="lista-check">
+            <li>229.41 m² de terreno (235.39 varas²)</li>
+            <li>Muro perimetral vecinal y frontal</li>
+            <li>Dos frentes a calle pavimentada</li>
+          </ul>
+          <button class="btn btn-claro" type="button" data-abrir-categoria="terreno">Ver fotos del terreno</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="seccion" id="galeria">
+  <div class="contenedor">
+    <p class="etiqueta">Galería</p>
+    <h2>Todas las fotos de la propiedad</h2>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar fotos"></div>
+    <div class="galeria" id="galeriaGrid"></div>
+  </div>
+</section>
+
+<!-- RESIDENCIAL -->
+<section class="seccion seccion-suave" id="residencial">
+  <div class="contenedor">
+    <p class="etiqueta">Amenidades del residencial</p>
+    <h2>Infraestructura, áreas comunes y entorno seguro</h2>
+    <p class="intro">Praderas de Sandino, en su Quinta Etapa, ofrece un conjunto de amenidades que elevan la calidad del entorno y fortalecen el valor de la propiedad a largo plazo.</p>
+    <div class="residencial-fotos">
+      <figure class="revelar"><img loading="lazy" src="/img/residencial-garita.webp" alt="Garita de control de acceso del residencial"><figcaption>Garita de control de acceso</figcaption></figure>
+      <figure class="revelar"><img loading="lazy" src="/img/residencial-parque.webp" alt="Parque principal del residencial"><figcaption>Parque principal</figcaption></figure>
+      <figure class="revelar"><img loading="lazy" src="/img/residencial-calles.webp" alt="Calles pavimentadas del residencial"><figcaption>Calles pavimentadas</figcaption></figure>
+    </div>
+    <div class="amenidades">
+      <div class="amenidad revelar"><span class="ico">🛡️</span><h3>Seguridad</h3><ul><li>Dos salidas independientes, cada una con garita de control de acceso</li><li>Seguridad residencial permanente</li><li>Alumbrado público</li></ul></div>
+      <div class="amenidad revelar"><span class="ico">🌳</span><h3>Áreas comunes</h3><ul><li>Parque principal con áreas de juegos infantiles</li><li>Espacios para ejercicio al aire libre</li><li>Calles totalmente pavimentadas</li><li>Andenes peatonales</li></ul></div>
+      <div class="amenidad revelar"><span class="ico">💧</span><h3>Agua y drenaje</h3><ul><li>Tanque y pozo propio de agua potable</li><li>Planta de tratamiento de aguas residuales</li><li>Drenaje pluvial eficiente que garantiza cero inundaciones</li></ul></div>
+      <div class="amenidad revelar"><span class="ico">⚡</span><h3>Servicios</h3><ul><li>Energía residencial 220V</li><li>Cable y telecomunicaciones (Claro y Tigo)</li><li>Recolección de basura municipal</li><li>Sistema constructivo antisísmico</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACION -->
+<section class="seccion" id="ubicacion">
+  <div class="contenedor ubicacion">
+    <div>
+      <p class="etiqueta">Ubicación</p>
+      <h2>Cómo llegar</h2>
+      <p class="direccion">Intersección de La Cuesta El Plomo, 500 metros al oeste y 9 cuadras abajo, Residencial Praderas de Sandino, Quinta Etapa. Casa No. 2G-6.</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Residencial+Praderas+de+Sandino+Managua" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+    <div class="mapa" id="mapa">
+      <button type="button" class="mapa-cargar" id="mapaCargar">
+        <img loading="lazy" src="/img/residencial-calles.webp" alt="">
+        <span>Toca para cargar el mapa</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="seccion seccion-suave" id="calculadora">
+  <div class="contenedor calc">
+    <div>
+      <p class="etiqueta">Planifica tu compra</p>
+      <h2>Calcula una cuota de referencia</h2>
+      <p class="intro">Escribe el precio que te compartamos y ajusta prima, plazo y tasa para ver una cuota mensual aproximada. Es solo una referencia: la cuota real depende de tu banco.</p>
+    </div>
+    <form class="calc-form" id="calcForm" onsubmit="return false">
+      <label>Precio (US$)<input type="number" id="cPrecio" min="0" step="500" placeholder="Ej. 60000" inputmode="numeric"></label>
+      <label>Prima <output id="oPrima">20%</output><input type="range" id="cPrima" min="0" max="60" value="20"></label>
+      <label>Plazo <output id="oPlazo">20 años</output><input type="range" id="cPlazo" min="5" max="30" value="20"></label>
+      <label>Tasa anual <output id="oTasa">9.5%</output><input type="range" id="cTasa" min="4" max="16" step="0.25" value="9.5"></label>
+      <div class="calc-res" aria-live="polite">
+        <div><span>Cuota mensual aprox.</span><b id="rCuota">—</b></div>
+        <div><span>Prima</span><b id="rPrima">—</b></div>
+        <div><span>Monto a financiar</span><b id="rMonto">—</b></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="seccion seccion-oscura" id="contacto">
+  <div class="contenedor contacto">
+    <p class="etiqueta">¿Te interesa?</p>
+    <h2>Agenda una visita</h2>
+    <p class="intro">Propiedad libre de gravamen, lista para traspaso inmediato. Escríbenos para conocer el precio y coordinar un recorrido.</p>
+    <form class="contacto-form" id="contactoForm">
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Día preferido para visitar<input name="dia" type="date"></label>
+      <label class="ancho">Mensaje<textarea name="mensaje" rows="3">Hola, me interesa la casa esquinera 2G-6 en Praderas de Sandino. ¿Me pueden dar el precio y coordinar una visita?</textarea></label>
+      <div class="ancho contacto-botones" id="contactoBotones"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <p>Casa esquinera No. 2G-6 · Residencial Praderas de Sandino, Quinta Etapa</p>
+  <p class="chica">Las fotos son de la propiedad. El esquema del terreno es ilustrativo.</p>
+</footer>
+
+<!-- VISOR -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
+  <button class="visor-cerrar" id="visorCerrar" aria-label="Cerrar">×</button>
+  <button class="visor-nav visor-ant" id="visorAnt" aria-label="Foto anterior">‹</button>
+  <figure>
+    <img id="visorImg" alt="">
+    <figcaption><span id="visorTexto"></span> <span id="visorCuenta" class="visor-cuenta"></span></figcaption>
+  </figure>
+  <button class="visor-nav visor-sig" id="visorSig" aria-label="Foto siguiente">›</button>
+  <div class="visor-tiras" id="visorTiras"></div>
+</div>
+
+<script src="/js/main.js" defer></script>
+</body>
+</html>
