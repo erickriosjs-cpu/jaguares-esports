@@ -121,12 +121,29 @@
   $$('.revelar').forEach(el => io.observe(el));
 
   // ---------- Área: m² / varas² ----------
-  const AREA = { m2: ['229.41', 'm²', '235.39 varas cuadradas'], v2: ['235.39', 'varas²', '229.41 metros cuadrados'] };
+  const AREA = { m2: ['229.41', 'm²', '325.39 varas cuadradas'], v2: ['325.39', 'varas²', '229.41 metros cuadrados'] };
   $$('.interruptor button').forEach(b => b.addEventListener('click', () => {
     $$('.interruptor button').forEach(x => { x.classList.toggle('activo', x === b); x.setAttribute('aria-pressed', x === b); });
     const [v, u, o] = AREA[b.dataset.unidad];
     $('#areaValor').textContent = v; $('#areaUnidad').textContent = u; $('#areaOtra').textContent = o;
   }));
+
+
+  // ---------- Plano: resaltar linderos ----------
+  const resaltar = l => $$('[data-linea]').forEach(el => el.classList.toggle('activo', el.dataset.linea === l));
+  $$('.pl-lado, .derrotero tbody tr').forEach(el => {
+    const l = el.dataset.linea;
+    el.addEventListener('mouseenter', () => resaltar(l));
+    el.addEventListener('focus', () => resaltar(l));
+    el.addEventListener('click', () => resaltar(l));
+  });
+  $('#plano').addEventListener('mouseleave', () => resaltar(null));
+  const verCoord = $('#verCoord');
+  verCoord.addEventListener('click', () => {
+    const on = $('.derrotero').classList.toggle('con-coord');
+    verCoord.setAttribute('aria-pressed', on);
+    verCoord.textContent = on ? 'Ocultar coordenadas' : 'Mostrar coordenadas';
+  });
 
   // ---------- Pestañas ----------
   const tabs = $$('[role=tab]');

@@ -228,3 +228,55 @@ button{font:inherit;cursor:pointer}
 .calc>*,.ficha>*,.terreno>*,.ubicacion>*{min-width:0}
 .calc-form input{min-width:0;width:100%}
 @media (max-width:520px){.tarjetas{grid-template-columns:1fr 1fr;gap:10px}.tarjeta>div{padding:10px 12px 14px}.tarjeta h3{font-size:.95rem}.tarjeta p{font-size:.8rem}.tarjeta::after{display:none}}
+.plano-svg{width:100%;height:auto;display:block;color:#9cc;font-family:Poppins,sans-serif}
+.pl-anden{fill:none;stroke:rgba(255,255,255,.13);stroke-width:2}
+.pl-via{fill:none;stroke:rgba(0,0,0,.16);stroke-width:6}
+.pl-calle-borde{fill:none;stroke:#7fa9b0;stroke-width:.12;stroke-dasharray:.6 .4}
+.pl-vecino{stroke:#7fa9b0;stroke-width:.12;fill:none}
+.pl-lote{fill:rgba(227,168,87,.16);stroke:none}
+.pl-lado{fill:none;stroke:#e3a857;stroke-width:.32;stroke-linecap:round;cursor:pointer;transition:stroke .2s,stroke-width .2s}
+.pl-lado.activo,.pl-lado:hover{stroke:#fff;stroke-width:.6}
+.pl-punto{fill:#fff;stroke:#123f49;stroke-width:.12}
+.pl-num{font-size:.9px;fill:#e8f1f2}
+.pl-dist{font-size:.95px;fill:#fff;font-weight:600;text-anchor:middle;dominant-baseline:middle}
+.pl-dist.activo{fill:#e3a857}
+.pl-lote-nom{font-size:2.4px;font-weight:700;fill:#fff}
+.pl-area{font-size:1.5px;font-weight:600;fill:#e3a857}
+.pl-area2{font-size:1.1px;fill:#cfe0e2}
+.pl-vec{font-size:1.7px;font-weight:600;fill:rgba(255,255,255,.55)}
+.pl-calle-nom{font-size:1.3px;letter-spacing:.15px;font-weight:600;fill:#cfe0e2}
+.pl-anden-t{font-size:.75px;fill:#9fbcc0}
+.pl-norte path{fill:#e3a857}.pl-norte text{font-size:1.2px;fill:#fff;font-weight:700}
+.pl-escala path{stroke:#fff;stroke-width:.12;fill:none}.pl-escala text{font-size:.8px;fill:#fff}
+.derrotero tbody tr.activo th{color:var(--acento2)}
+/* Plano del lote */
+.ficha{grid-template-columns:1fr}
+.ficha-datos dl{grid-template-columns:1fr 1fr}
+@media (max-width:700px){.ficha-datos dl{grid-template-columns:1fr}}
+.plano-bloque{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;margin-top:28px;align-items:start}
+.plano-bloque>*{min-width:0}
+@media (max-width:900px){.plano-bloque{grid-template-columns:1fr}}
+.plano-dibujo{background:linear-gradient(150deg,var(--osc),#164e5a);border-radius:var(--radio);padding:14px;box-shadow:var(--sombra)}
+.plano-ayuda{color:#b9d0d3;font-size:.82rem;margin:.6em .4em 0;text-align:center}
+.plano-info{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:24px;box-shadow:var(--sombra)}
+.plano-info h3{color:var(--prim);text-transform:uppercase;letter-spacing:.1em;font-size:.82rem}
+.plano-info .area-num{color:var(--osc)}
+.plano-info .interruptor{background:var(--suave)}
+.plano-info .interruptor button{color:var(--osc)}
+.plano-info .area-nota{color:var(--gris)}
+.tabla-envoltura{overflow-x:auto;margin:16px 0 8px;border:1px solid var(--borde);border-radius:10px}
+.derrotero{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}
+.derrotero caption{text-align:left;font-weight:600;color:var(--osc);padding:10px 12px;background:var(--suave)}
+.derrotero th,.derrotero td{padding:8px 12px;text-align:left;border-top:1px solid var(--borde)}
+.derrotero thead th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);font-weight:600}
+.derrotero tbody th{color:var(--prim);font-weight:600}
+.derrotero tbody tr{cursor:pointer;transition:background .2s}
+.derrotero tbody tr:hover,.derrotero tbody tr.activo{background:#fdf1df}
+.derrotero .col-coord{display:none;font-variant-numeric:tabular-nums}
+.derrotero.con-coord .col-coord{display:table-cell}
+.ver-coord{background:none;border:0;color:var(--prim);font-weight:600;padding:4px 0;text-decoration:underline;font-size:.88rem}
+.plano-datos{margin:14px 0 0;display:grid;gap:8px;font-size:.88rem}
+.plano-datos>div{display:grid;grid-template-columns:130px 1fr;gap:10px}
+.plano-datos dt{font-weight:600;color:var(--osc)}
+.plano-datos dd{margin:0;color:var(--gris)}
+@media (max-width:520px){.plano-datos>div{grid-template-columns:1fr;gap:0}}
