@@ -235,11 +235,6 @@
   visor.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   visor.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) mostrar(vi + (dx < 0 ? 1 : -1)); x0 = null; });
 
-  // ---------- Mapa (se carga al tocar) ----------
-  $('#mapaCargar').addEventListener('click', () => {
-    $('#mapa').innerHTML = '<iframe title="Mapa de Residencial Praderas de Sandino" src="https://maps.google.com/maps?q=Residencial%20Praderas%20de%20Sandino%2C%20Managua&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
-  });
-
   // ---------- Calculadora ----------
   const usd = v => 'US$ ' + Math.round(v).toLocaleString('es-NI');
   const calc = () => {
