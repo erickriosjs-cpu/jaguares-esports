@@ -6,7 +6,7 @@
   // whatsapp en formato internacional sin "+" ni espacios, p. ej. "50588887777".
   const CONTACTO = { whatsapp: '50587201455', telefono: '', correo: '' };
   // Avalúo: ruta del PDF dentro del sitio (p. ej. '/docs/avaluo.pdf'). Vacío = se pide por WhatsApp.
-  const AVALUO = '';
+  const AVALUO = '/docs/avaluo-casa-2G-6.pdf';
 
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -239,7 +239,7 @@
 
   // ---------- Avalúo ----------
   const av = $('#avaluoAcciones');
-  if (AVALUO) av.innerHTML = `<a class="btn" href="${AVALUO}" download>Descargar avalúo (PDF)</a> <a class="btn btn-claro" href="${AVALUO}" target="_blank" rel="noopener">Ver en el navegador</a>`;
+  if (AVALUO) av.innerHTML = `<a class="btn" href="${AVALUO}" download>Descargar avalúo (PDF, 1.7 MB)</a> <a class="btn btn-claro" href="${AVALUO}" target="_blank" rel="noopener">Ver en el navegador</a>`;
   else av.innerHTML = `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent('Hola, ¿me pueden enviar el avalúo de la casa 2G-6 en Praderas de Sandino?')}">Solicitar el avalúo por WhatsApp</a>`;
 
   // ---------- Contacto ----------
