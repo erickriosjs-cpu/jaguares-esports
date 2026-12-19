@@ -4,7 +4,9 @@
 
   // Datos de contacto: rellenar para activar los botones de WhatsApp y llamada.
   // whatsapp en formato internacional sin "+" ni espacios, p. ej. "50588887777".
-  const CONTACTO = { whatsapp: '', telefono: '', correo: '' };
+  const CONTACTO = { whatsapp: '50587201455', telefono: '', correo: '' };
+  // Avalúo: ruta del PDF dentro del sitio (p. ej. '/docs/avaluo.pdf'). Vacío = se pide por WhatsApp.
+  const AVALUO = '';
 
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -235,17 +237,10 @@
   visor.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   visor.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) mostrar(vi + (dx < 0 ? 1 : -1)); x0 = null; });
 
-  // ---------- Calculadora ----------
-  const usd = v => 'US$ ' + Math.round(v).toLocaleString('es-NI');
-  const calc = () => {
-    const P = +$('#cPrecio').value || 0, pr = +$('#cPrima').value, n = +$('#cPlazo').value, t = +$('#cTasa').value;
-    $('#oPrima').textContent = pr + '%'; $('#oPlazo').textContent = n + ' años'; $('#oTasa').textContent = t + '%';
-    if (!P) { $('#rCuota').textContent = $('#rPrima').textContent = $('#rMonto').textContent = '—'; return; }
-    const prima = P * pr / 100, M = P - prima, r = t / 1200, k = n * 12;
-    const cuota = r ? M * r / (1 - Math.pow(1 + r, -k)) : M / k;
-    $('#rCuota').textContent = usd(cuota); $('#rPrima').textContent = usd(prima); $('#rMonto').textContent = usd(M);
-  };
-  $$('#calcForm input').forEach(i => i.addEventListener('input', calc)); calc();
+  // ---------- Avalúo ----------
+  const av = $('#avaluoAcciones');
+  if (AVALUO) av.innerHTML = `<a class="btn" href="${AVALUO}" download>Descargar avalúo (PDF)</a> <a class="btn btn-claro" href="${AVALUO}" target="_blank" rel="noopener">Ver en el navegador</a>`;
+  else av.innerHTML = `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent('Hola, ¿me pueden enviar el avalúo de la casa 2G-6 en Praderas de Sandino?')}">Solicitar el avalúo por WhatsApp</a>`;
 
   // ---------- Contacto ----------
   const form = $('#contactoForm'), cb = $('#contactoBotones');
@@ -257,8 +252,9 @@
     return t;
   };
   const boton = (txt, clase, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + clase; b.textContent = txt; b.addEventListener('click', () => { if (!form.reportValidity()) return; fn(); }); cb.append(b); };
-  if (CONTACTO.whatsapp) boton('Enviar por WhatsApp', 'btn-wa', () => open(`https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(textoMsj())}`, '_blank', 'noopener'));
+  if (CONTACTO.whatsapp) boton('Enviar mensaje por WhatsApp', 'btn-wa', () => open(`https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(textoMsj())}`, '_blank', 'noopener'));
   if (CONTACTO.correo) boton('Enviar por correo', 'btn-claro', () => { location.href = `mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Casa 2G-6 Praderas de Sandino')}&body=${encodeURIComponent(textoMsj())}`; });
   if (CONTACTO.telefono) { const a = document.createElement('a'); a.className = 'btn btn-claro'; a.href = 'tel:+' + CONTACTO.telefono; a.textContent = 'Llamar'; cb.append(a); }
   if (!cb.children.length) boton('Copiar mensaje', 'btn-claro', async () => { try { await navigator.clipboard.writeText(textoMsj()); cb.querySelector('button').textContent = 'Mensaje copiado'; } catch { } });
 })();
+

@@ -280,3 +280,19 @@ button{font:inherit;cursor:pointer}
 .plano-datos dt{font-weight:600;color:var(--osc)}
 .plano-datos dd{margin:0;color:var(--gris)}
 @media (max-width:520px){.plano-datos>div{grid-template-columns:1fr;gap:0}}
+/* Precio, avalúo y WhatsApp */
+.portada-precio{display:inline-flex;align-items:baseline;gap:.5em;margin:0 0 1em;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700;color:#fff;background:rgba(12,47,55,.55);border-left:4px solid var(--acento);padding:.1em .6em;border-radius:6px}
+.portada-precio span{font-size:.45em;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--acento)}
+.fila-precio dd{font-weight:700;color:var(--osc);font-size:1.1rem}
+.avaluo{display:flex;gap:30px;align-items:center}
+.avaluo-ico{flex:0 0 120px;height:120px;border-radius:24px;background:var(--osc);color:var(--osc);display:flex;align-items:center;justify-content:center}
+.avaluo-ico svg{width:70px;height:70px;color:var(--acento)}
+.avaluo .intro{margin-bottom:1.2em}
+#avaluoAcciones{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:600px){.avaluo{flex-direction:column;align-items:flex-start;gap:16px}.avaluo-ico{flex-basis:auto;width:84px;height:84px}.avaluo-ico svg{width:48px;height:48px}}
+.btn svg{width:22px;height:22px}
+.btn-grande{font-size:1.1rem;padding:.9em 1.8em}
+.contacto-o{color:#b9d0d3;margin:2em 0 1em;font-size:.92rem}
+.wa-flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
+.wa-flotante:hover{transform:scale(1.08)}
+.wa-flotante svg{width:32px;height:32px}

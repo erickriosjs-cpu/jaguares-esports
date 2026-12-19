@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa esquinera en venta · Praderas de Sandino, Quinta Etapa</title>
-<meta name="description" content="Casa esquinera modelo Segovia con terreno adicional en Residencial Praderas de Sandino, Quinta Etapa. 229.41 m² de terreno, 3 habitaciones, garaje para 2 vehículos. Libre de gravamen.">
+<meta name="description" content="Casa esquinera modelo Segovia con terreno adicional en Residencial Praderas de Sandino, Quinta Etapa. Precio US$ 78,000. 229.41 m² de terreno, 3 habitaciones, garaje para 2 vehículos. Libre de gravamen.">
 <meta property="og:title" content="Casa esquinera en venta · Praderas de Sandino">
-<meta property="og:description" content="Modelo Segovia con terreno adicional · 229.41 m² · 3 habitaciones · garaje para 2 vehículos · libre de gravamen.">
+<meta property="og:description" content="US$ 78,000 · Modelo Segovia con terreno adicional · 229.41 m² · 3 habitaciones · garaje para 2 vehículos · libre de gravamen.">
 <meta property="og:image" content="/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#123f49">
@@ -29,7 +29,8 @@
     <a href="#galeria">Galería</a>
     <a href="#residencial">Residencial</a>
     <a href="#ubicacion">Ubicación</a>
-    <a href="#contacto" class="btn btn-chico">Agendar visita</a>
+    <a href="#avaluo">Avalúo</a>
+    <a href="#contacto" class="btn btn-chico">WhatsApp</a>
   </nav>
 </header>
 
@@ -49,6 +50,7 @@
     <p class="etiqueta">En venta · Modelo Segovia</p>
     <h1>Casa esquinera con terreno adicional</h1>
     <p class="portada-lugar">Residencial Praderas de Sandino · Quinta Etapa</p>
+    <p class="portada-precio"><span>Precio</span> US$ 78,000</p>
     <ul class="chips">
       <li><b data-contar="229.41" data-dec="2">229.41</b> m² de terreno</li>
       <li><b data-contar="3">3</b> habitaciones</li>
@@ -56,7 +58,7 @@
     </ul>
     <div class="portada-acciones">
       <a class="btn" href="#galeria">Ver las 64 fotos</a>
-      <a class="btn btn-claro" href="#contacto">Agendar visita</a>
+      <a class="btn btn-wa" href="https://wa.me/50587201455?text=Hola%2C%20me%20interesa%20la%20casa%202G-6%20en%20Praderas%20de%20Sandino." target="_blank" rel="noopener">WhatsApp 8720-1455</a>
     </div>
   </div>
   <div class="portada-puntos" id="portadaPuntos" aria-hidden="true"></div>
@@ -71,6 +73,7 @@
     <div class="ficha">
       <div class="ficha-datos revelar">
         <dl>
+          <div class="fila-precio"><dt>Precio</dt><dd>US$ 78,000</dd></div>
           <div><dt>Modelo</dt><dd>Segovia</dd></div>
           <div><dt>Casa</dt><dd>No. 2G-6</dd></div>
           <div><dt>Tipo</dt><dd>Casa esquinera con terreno adicional</dd></div>
@@ -301,25 +304,16 @@
   </div>
 </section>
 
-<!-- CALCULADORA -->
-<section class="seccion seccion-suave" id="calculadora">
-  <div class="contenedor calc">
-    <div>
-      <p class="etiqueta">Planifica tu compra</p>
-      <h2>Calcula una cuota de referencia</h2>
-      <p class="intro">Escribe el precio que te compartamos y ajusta prima, plazo y tasa para ver una cuota mensual aproximada. Es solo una referencia: la cuota real depende de tu banco.</p>
+<!-- AVALUO -->
+<section class="seccion seccion-suave" id="avaluo">
+  <div class="contenedor avaluo">
+    <div class="avaluo-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 4h17l9 9v31H12z" fill="#fff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 4v9h9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 24h14M18 30h14M18 36h9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    <div class="avaluo-texto">
+      <p class="etiqueta">Documentación</p>
+      <h2>Descarga el avalúo de la propiedad</h2>
+      <p class="intro">Revisa el avalúo de la casa 2G-6 antes de tu visita o compártelo con tu banco.</p>
+      <div id="avaluoAcciones"></div>
     </div>
-    <form class="calc-form" id="calcForm" onsubmit="return false">
-      <label>Precio (US$)<input type="number" id="cPrecio" min="0" step="500" placeholder="Ej. 60000" inputmode="numeric"></label>
-      <label>Prima <output id="oPrima">20%</output><input type="range" id="cPrima" min="0" max="60" value="20"></label>
-      <label>Plazo <output id="oPlazo">20 años</output><input type="range" id="cPlazo" min="5" max="30" value="20"></label>
-      <label>Tasa anual <output id="oTasa">9.5%</output><input type="range" id="cTasa" min="4" max="16" step="0.25" value="9.5"></label>
-      <div class="calc-res" aria-live="polite">
-        <div><span>Cuota mensual aprox.</span><b id="rCuota">—</b></div>
-        <div><span>Prima</span><b id="rPrima">—</b></div>
-        <div><span>Monto a financiar</span><b id="rMonto">—</b></div>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -327,12 +321,14 @@
 <section class="seccion seccion-oscura" id="contacto">
   <div class="contenedor contacto">
     <p class="etiqueta">¿Te interesa?</p>
-    <h2>Agenda una visita</h2>
-    <p class="intro">Propiedad libre de gravamen, lista para traspaso inmediato. Escríbenos para conocer el precio y coordinar un recorrido.</p>
+    <h2>Escríbenos por WhatsApp</h2>
+    <p class="intro">Precio: <b>US$ 78,000</b>. Propiedad libre de gravamen, lista para traspaso inmediato. Escríbenos para resolver tus dudas o coordinar un recorrido.</p>
+    <a class="btn btn-wa btn-grande" href="https://wa.me/50587201455?text=Hola%2C%20me%20interesa%20la%20casa%202G-6%20en%20Praderas%20de%20Sandino." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1Z"/></svg>Escribir al 8720-1455</a>
+    <p class="contacto-o">o arma tu mensaje para agendar una visita:</p>
     <form class="contacto-form" id="contactoForm">
       <label>Nombre<input name="nombre" required autocomplete="name"></label>
       <label>Día preferido para visitar<input name="dia" type="date"></label>
-      <label class="ancho">Mensaje<textarea name="mensaje" rows="3">Hola, me interesa la casa esquinera 2G-6 en Praderas de Sandino. ¿Me pueden dar el precio y coordinar una visita?</textarea></label>
+      <label class="ancho">Mensaje<textarea name="mensaje" rows="3">Hola, me interesa la casa esquinera 2G-6 en Praderas de Sandino. Me gustaría coordinar una visita.</textarea></label>
       <div class="ancho contacto-botones" id="contactoBotones"></div>
     </form>
   </div>
@@ -344,6 +340,8 @@
   <p>Casa esquinera No. 2G-6 · Residencial Praderas de Sandino, Quinta Etapa</p>
   <p class="chica">Fotos de la propiedad. Plano redibujado del plano topográfico de desmembración del lote 2G-6.</p>
 </footer>
+
+<a class="wa-flotante" href="https://wa.me/50587201455?text=Hola%2C%20me%20interesa%20la%20casa%202G-6%20en%20Praderas%20de%20Sandino." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 8720-1455"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1Z"/></svg></a>
 
 <!-- VISOR -->
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
