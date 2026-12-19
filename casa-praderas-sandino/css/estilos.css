@@ -458,3 +458,7 @@ input,select,textarea{font-size:max(16px,1rem)}
 .in-amb.in-terreno.activo path{fill:#e3a857}
 .ley-ter{background:#e4efdc;border:1px dashed #7fa36b}
 .pl-adic{font-size:1px;fill:#e3a857;font-weight:600}
+/* Portada: evitar encimado con texto grande del sistema (Android) */
+.portada-texto{padding-top:calc(5.5rem + 64px)}
+.sello{top:calc(3.2rem + 30px)}
+@media (max-width:640px){.portada .etiqueta{margin-top:.4em}.sello{right:16px;font-size:.85rem}}
