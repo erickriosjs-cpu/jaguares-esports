@@ -1,0 +1,20 @@
+.plano-svg{width:100%;height:auto;display:block;color:#9cc;font-family:Poppins,sans-serif}
+.pl-anden{fill:none;stroke:rgba(255,255,255,.13);stroke-width:2}
+.pl-via{fill:none;stroke:rgba(0,0,0,.16);stroke-width:6}
+.pl-calle-borde{fill:none;stroke:#7fa9b0;stroke-width:.12;stroke-dasharray:.6 .4}
+.pl-vecino{stroke:#7fa9b0;stroke-width:.12;fill:none}
+.pl-lote{fill:rgba(227,168,87,.16);stroke:none}
+.pl-lado{fill:none;stroke:#e3a857;stroke-width:.32;stroke-linecap:round;cursor:pointer;transition:stroke .2s,stroke-width .2s}
+.pl-lado.activo,.pl-lado:hover{stroke:#fff;stroke-width:.6}
+.pl-punto{fill:#fff;stroke:#123f49;stroke-width:.12}
+.pl-num{font-size:.9px;fill:#e8f1f2}
+.pl-dist{font-size:.95px;fill:#fff;font-weight:600;text-anchor:middle;dominant-baseline:middle}
+.pl-dist.activo{fill:#e3a857}
+.pl-lote-nom{font-size:2.4px;font-weight:700;fill:#fff}
+.pl-area{font-size:1.5px;font-weight:600;fill:#e3a857}
+.pl-area2{font-size:1.1px;fill:#cfe0e2}
+.pl-vec{font-size:1.7px;font-weight:600;fill:rgba(255,255,255,.55)}
+.pl-calle-nom{font-size:1.3px;letter-spacing:.15px;font-weight:600;fill:#cfe0e2}
+.pl-anden-t{font-size:.75px;fill:#9fbcc0}
+.pl-norte path{fill:#e3a857}.pl-norte text{font-size:1.2px;fill:#fff;font-weight:700}
+.pl-escala path{stroke:#fff;stroke-width:.12;fill:none}.pl-escala text{font-size:.8px;fill:#fff}

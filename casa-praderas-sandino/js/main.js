@@ -147,6 +147,26 @@
     verCoord.textContent = on ? 'Ocultar coordenadas' : 'Mostrar coordenadas';
   });
 
+
+  // ---------- Plano interno ----------
+  const AMB = {"sala": {"nombre": "Sala y comedor", "area": 12.5, "fotos": ["68", "34"], "texto": "Ambiente principal con sala y comedor, piso de cerámica y cielo raso. Dos tomacorrientes.", "medidas": "5.24 × 2.38 m"}, "cocina": {"nombre": "Cocina (pantry)", "area": 5.2, "fotos": ["42"], "texto": "Cocina tipo pantry integrada al comedor.", "medidas": "2.17 × 2.38 m"}, "pasillo": {"nombre": "Pasillo", "area": null, "fotos": ["34"], "texto": "Pasillo que conecta la sala con los dormitorios y el baño.", "medidas": "1.38 × 1.67 m"}, "dorm1": {"nombre": "Dormitorio 1", "area": 9.8, "fotos": ["37", "35", "38", "39", "41", "36"], "texto": "Dormitorio con ventana corrediza de aluminio y vidrio y 2 tomacorrientes. Uno de los tres dormitorios, el principal, tiene aire acondicionado.", "medidas": "2.78 × 3.52 m"}, "bano": {"nombre": "Baño", "area": 2.4, "fotos": ["40"], "texto": "Baño completo: inodoro, lavamanos y ducha con división corrediza; paredes con enchape de cerámica.", "medidas": "1.24 × 1.93 m"}, "dorm2": {"nombre": "Dormitorio 2", "area": 8.5, "fotos": ["37", "35", "38", "39", "41", "36"], "texto": "Dormitorio con ventana corrediza de aluminio y vidrio y 2 tomacorrientes. Uno de los tres dormitorios, el principal, tiene aire acondicionado.", "medidas": "2.99 × 2.85 m"}, "dorm3": {"nombre": "Dormitorio 3", "area": 9.0, "fotos": ["37", "35", "38", "39", "41", "36"], "texto": "Dormitorio con ventana corrediza de aluminio y vidrio y 2 tomacorrientes. Uno de los tres dormitorios, el principal, tiene aire acondicionado.", "medidas": "2.95 × 3.05 m"}, "porche": {"nombre": "Porche", "area": 3.6, "fotos": ["09", "10", "61"], "texto": "Porche techado en la entrada principal.", "medidas": "1.22 × 2.93 m"}, "lavado": {"nombre": "Lavandería", "area": 4.8, "fotos": ["05", "04"], "texto": "Área de lavado independiente con lavandero (5.06 m²).", "medidas": "2.13 × 2.24 m"}, "emb1": {"nombre": "Embaldosado de entrada", "area": 5.5, "fotos": ["25", "07", "08"], "texto": "Embaldosado rústico de acceso peatonal.", "medidas": "1.87 × 2.97 m"}, "emb2": {"nombre": "Embaldosado y huellas", "area": 6.8, "fotos": ["64", "26"], "texto": "Embaldosado frente a los dormitorios y huellas vehiculares.", "medidas": "1.87 × 3.62 m"}};
+  const ambG = $$('.in-amb');
+  const elegirAmb = id => {
+    const a = AMB[id]; if (!a) return;
+    ambG.forEach(g => g.classList.toggle('activo', g.dataset.amb === id));
+    $('#ambNombre').textContent = a.nombre;
+    $('#ambMedidas').textContent = a.area ? `≈ ${a.medidas} · ≈ ${a.area.toString().replace('.', '.')} m²` : 'Circulación entre ambientes';
+    $('#ambTexto').textContent = a.texto;
+    const fotos = a.fotos.map(n => porNum[n]).filter(Boolean), cont = $('#ambFotos');
+    cont.innerHTML = '';
+    fotos.forEach((f, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Ampliar: ${f.txt}`); b.innerHTML = `<img src="${f.chica}" alt="${f.txt}" loading="lazy">`; b.addEventListener('click', () => abrir(fotos, i)); cont.append(b); });
+  };
+  ambG.forEach(g => {
+    g.addEventListener('click', () => elegirAmb(g.dataset.amb));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegirAmb(g.dataset.amb); } });
+  });
+  elegirAmb('sala');
+
   // ---------- Pestañas ----------
   const tabs = $$('[role=tab]');
   const activar = t => {

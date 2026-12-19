@@ -1,0 +1,18 @@
+.interno-svg{width:100%;height:auto;display:block;font-family:Poppins,sans-serif}
+.in-lote{fill:#eef4f4;stroke:#123f49;stroke-width:.14}
+.in-patio{font-size:.6px;fill:#6f8f94;letter-spacing:.12px;font-weight:600}
+.in-huella{fill:#cfdcdd;stroke:#9fb3b6;stroke-width:.04}
+.in-chico{font-size:.42px;fill:#6f8f94;font-weight:600}
+.in-casa{fill:none;stroke:#123f49;stroke-width:.22}
+.in-amb rect{fill:#fff;stroke:#123f49;stroke-width:.08;transition:fill .2s}
+.in-amb.in-ext rect{fill:#e6dccb;stroke:#b9a88a;stroke-width:.04}
+.in-amb{cursor:pointer;outline:none}
+.in-amb text{fill:#123f49;font-weight:600;pointer-events:none}
+.in-amb:hover rect,.in-amb:focus-visible rect{fill:#fdf1df}
+.in-amb.activo rect{fill:#e3a857}
+.in-amb.activo text{fill:#20160a}
+.in-calle{font-size:.55px;fill:#123f49;font-weight:600;letter-spacing:.1px}
+.in-acceso path{stroke:#c98b35;stroke-width:.09;fill:none}
+.in-acceso text{font-size:.38px;fill:#7b5a22}
+.in-norte path{fill:#c98b35}.in-norte text{font-size:.5px;fill:#123f49;font-weight:700}
+.in-escala path{stroke:#123f49;stroke-width:.06;fill:none}.in-escala text{font-size:.4px;fill:#123f49}
