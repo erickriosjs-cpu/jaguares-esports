@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rótulo "Se vende" · Casa 2G-6 Praderas de Sandino</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Poppins;font-weight:600;src:url(/fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;src:url(/fonts/poppins-latin-700-normal.woff2) format("woff2")}
+@page{size:letter landscape;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#d9e3e4;color:#123f49}
+.barra{display:flex;gap:10px;justify-content:center;padding:14px;flex-wrap:wrap}
+.barra button,.barra a{font:inherit;font-weight:600;border:0;border-radius:999px;padding:.7em 1.4em;background:#e3a857;color:#20160a;cursor:pointer;text-decoration:none}
+.barra a{background:#fff;color:#123f49}
+.hoja{width:11in;height:8.5in;margin:0 auto 30px;background:#fff;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.top{background:#123f49;color:#fff;text-align:center;padding:.25in 0 .18in}
+.top h1{margin:0;font-size:1.25in;line-height:1;letter-spacing:.06em}
+.top p{margin:.06in 0 0;font-size:.3in;color:#e3a857;font-weight:600}
+.medio{display:grid;grid-template-columns:1.25fr 1fr;gap:.3in;padding:.3in .4in;align-items:center}
+.medio img.foto{width:100%;height:3.9in;object-fit:cover;border-radius:.12in}
+.datos{display:grid;gap:.12in}
+.precio{font-size:.75in;font-weight:700;line-height:1}
+.lista{margin:0;padding:0;list-style:none;font-size:.25in;font-weight:600}
+.lista li{padding:.03in 0}
+.lista li::before{content:"✓ ";color:#c98b35}
+.qr{display:flex;gap:.2in;align-items:center;margin-top:.06in}
+.qr img{width:1.7in;height:1.7in}
+.qr p{margin:0;font-size:.22in;font-weight:600;line-height:1.3}
+.pie{background:#25d366;color:#05301a;display:flex;align-items:center;justify-content:center;gap:.2in;padding:.18in;font-weight:700;font-size:.62in}
+.pie svg{width:.7in;height:.7in}
+@media print{body{background:#fff}.barra{display:none}.hoja{margin:0;box-shadow:none}}
+@media screen and (max-width:1100px){.hoja{transform:scale(calc(100vw / 11.2in));transform-origin:top left;margin:0}}
+</style>
+</head>
+<body>
+<div class="barra"><button onclick="print()">Imprimir</button><a href="/docs/rotulo-se-vende.pdf" download>Descargar PDF</a><a href="/">Volver a la página</a></div>
+<main class="hoja">
+  <header class="top"><h1>SE VENDE</h1><p>Casa esquinera con terreno adicional · Praderas de Sandino</p></header>
+  <section class="medio">
+    <img class="foto" src="/img/fotos/20-1600.webp" alt="Fachada de la casa">
+    <div class="datos">
+      <div class="precio">US$ 78,000</div>
+      <ul class="lista"><li>3 habitaciones · 1 baño</li><li>Terreno de 229.41 m² (325.39 v²)</li><li>Garaje para 2 vehículos</li><li>Libre de gravamen</li></ul>
+      <div class="qr"><img src="/img/qr.svg" alt="Código QR"><p>Escanea y mira<br>las 64 fotos,<br>el plano y el avalúo</p></div>
+    </div>
+  </section>
+  <footer class="pie"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1Z"/></svg>8720-1455</footer>
+</main>
+</body>
+</html>
