@@ -430,3 +430,31 @@ button{font:inherit;cursor:pointer}
 .lugar-foto .ico{display:none}
 .lugar-foto .btn{grid-column:1}
 .cerca-res{align-items:start}
+
+/* ---- Ajustes móviles y accesibilidad (19-dic) ---- */
+.etiqueta{font-size:.82rem}
+.derrotero thead th{font-size:.8rem}
+.portada-precio span{font-size:max(.45em,.82rem)}
+.marca{min-height:44px}
+.menu a:not(.btn){padding-block:.7em}
+.interruptor button{min-height:44px;padding:.5em 1.2em}
+.ver-coord{min-height:44px;padding:10px 0}
+.cerca a{min-height:44px;display:inline-flex;align-items:center;padding:.45em 1em}
+.enlace-qr{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}
+.faq details a,.faq p a{display:inline-block;padding:.35em 0}
+.cita-card dt{color:#f4c98d}
+.btn-fb{background:#0f5fc4;box-shadow:0 6px 18px rgba(15,95,196,.3)}
+.btn-fb:hover{background:#0b4ea3}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:860px){.menu a:not(.btn){padding:.9em 0}}
+@media (max-width:520px){.tarjeta p{font-size:.85rem}.cerca{padding:14px}.seccion{padding:64px 0}.contenedor{padding:0 16px}}
+input,select,textarea{font-size:max(16px,1rem)}
+.menu-btn{width:44px;height:44px}
+.marca small{font-size:.8rem}.btn-chico{min-height:44px}#filtros button,.filtros button{min-height:44px}
+
+.in-amb.in-terreno path{fill:#e4efdc;stroke:#7fa36b;stroke-width:.05;stroke-dasharray:.25 .15;transition:fill .2s}
+.in-amb.in-terreno text{font-size:.62px;fill:#4d7a3a;letter-spacing:.06px}
+.in-amb.in-terreno:hover path,.in-amb.in-terreno:focus-visible path{fill:#d3e6c6}
+.in-amb.in-terreno.activo path{fill:#e3a857}
+.ley-ter{background:#e4efdc;border:1px dashed #7fa36b}
+.pl-adic{font-size:1px;fill:#e3a857;font-weight:600}
