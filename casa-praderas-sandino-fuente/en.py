@@ -1,5 +1,15 @@
 import re, json
 T = {
+"Libre de anotaciones, cargas y gravámenes (certificado registral del 10-jul-2026), lista para traspaso inmediato":"Free of annotations, encumbrances and liens (property registry certificate of Jul 10, 2026), ready for immediate transfer",
+"Impuestos municipales":"Municipal taxes",
+"Solvente en el IBI; solvencia municipal vigente al 31-dic-2026":"Property tax (IBI) paid up; municipal tax clearance valid through Dec 31, 2026",
+"¿Está al día con los impuestos municipales?":"Are the municipal taxes up to date?",
+"Sí. La Alcaldía de Ciudad Sandino emitió en julio de 2026 la solvencia municipal del Impuesto de Bienes Inmuebles (IBI),":"Yes. In July 2026 the Ciudad Sandino municipality issued the property tax (IBI) clearance certificate,",
+"vigente hasta el 31 de diciembre de 2026":"valid through December 31, 2026",
+". Ya está pagado el IBI 2025 y las tasas de recolección de basura y limpieza de calles de enero a diciembre de 2026.":". The 2025 property tax and the garbage collection and street cleaning fees for January to December 2026 are already paid.",
+"La casa cuenta con escritura pública y con plano topográfico de desmembración aprobado por Catastro. El certificado registral emitido el 10 de julio de 2026 indica que la propiedad está":"The house has a public deed and a subdivision survey plan approved by the Cadastre. The property registry certificate issued on July 10, 2026 states that the property is",
+"libre de anotaciones, cargas y gravámenes":"free of annotations, encumbrances and liens",
+"y sin presentaciones pendientes en el Registro. Está lista para traspaso inmediato. Puedes solicitar los documentos por WhatsApp antes de tu visita.":"with no pending filings at the Registry. It is ready for immediate transfer. You can request the documents on WhatsApp before your visit.",
 "Sí, en la esquina, cercado por el muro perimetral":"Yes, at the corner, enclosed by the perimeter wall",
 "Incluye terreno adicional":"Includes additional land",
 "Porche, sala, comedor, cocina, 3 dormitorios y 1 baño, más patio y terreno adicional":"Porch, living room, dining room, kitchen, 3 bedrooms and 1 bathroom, plus yard and additional land",
