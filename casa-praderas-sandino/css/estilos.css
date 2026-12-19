@@ -419,3 +419,9 @@ button{font:inherit;cursor:pointer}
 .qr-caja img{width:180px;height:180px}
 .qr-caja p{margin:0;font-weight:600;color:var(--osc)}
 .enlace-qr{font-size:.82rem}
+.cerca-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:22px}
+.lugar{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;background:linear-gradient(135deg,var(--osc),var(--prim));color:#e8f1f2;border-radius:var(--radio);padding:20px;box-shadow:var(--sombra)}
+.lugar .ico{font-size:1.8rem;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;grid-row:span 2}
+.lugar h3{color:#fff;margin:0 0 .2em}
+.lugar p{margin:0;font-size:.9rem;color:#cfe0e2}
+.lugar .btn{grid-column:2;justify-self:start;margin-top:8px}
