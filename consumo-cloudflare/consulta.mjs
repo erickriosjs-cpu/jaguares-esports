@@ -38,7 +38,15 @@ for (const s of scripts || []) {
     const j = await r.json(); out.rest.crons[s.id] = { status: r.status, result: j.result, errors: j.errors };
   } catch (e) { out.rest.crons[s.id] = { error: String(e) }; }
 }
-const proyectos = await rest('pages', `/accounts/${A}/pages/projects`);
+const proyectos = [];
+for (let page = 1; page <= 20; page++) {
+  const lote = await rest('pages_' + page, `/accounts/${A}/pages/projects?page=${page}`);
+  if (!lote || !lote.length) break;
+  proyectos.push(...lote);
+  const info = out.rest['pages_' + page].result_info;
+  if (info && page >= info.total_pages) break;
+}
+out.rest.pages = { result: proyectos, total: proyectos.length };
 out.rest.despliegues = {};
 for (const p of proyectos || []) {
   const lista = [];
