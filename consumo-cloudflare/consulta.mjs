@@ -1,5 +1,6 @@
 // Lee (solo lectura) el consumo de la cuenta de Cloudflare y lo guarda en salida.json.
 // No crea, cambia ni borra nada en Cloudflare.
+// Última lectura pedida: 2026-12-22.
 import { writeFileSync } from 'node:fs';
 const T = process.env.CLOUDFLARE_API_TOKEN, A = process.env.CLOUDFLARE_ACCOUNT_ID;
 const H = { Authorization: `Bearer ${T}`, 'Content-Type': 'application/json' };
