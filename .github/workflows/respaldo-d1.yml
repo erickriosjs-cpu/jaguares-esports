@@ -1,0 +1,35 @@
+# Exporta tres bases D1 (solo lectura). El resultado sale cifrado porque el repo es público.
+name: Respaldo de bases D1
+
+on:
+  push:
+    branches: [claude/project-thread-wbg69v]
+    paths: ['respaldo-d1/**', '.github/workflows/respaldo-d1.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exportar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node respaldo-d1/exportar.mjs
+      - name: Cifrar y mostrar
+        run: |
+          tar czf salida.tgz -C salida .
+          openssl rand -hex 32 > clave.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in salida.tgz -out salida.enc -pass file:clave.txt
+          openssl pkeyutl -encrypt -pubin -inkey respaldo-d1/llave-publica.pem -in clave.txt -out clave.enc
+          echo "CLAVE_INICIO"; base64 -w0 clave.enc; echo; echo "CLAVE_FIN"
+          echo "DATOS_INICIO"; base64 -w4000 salida.enc; echo "DATOS_FIN"
+          sha256sum salida.enc
+          rm -rf clave.txt salida salida.tgz
