@@ -1,42 +1,24 @@
-# Retira de Cloudflare Pages el sitio coopsamwas. Primero revisa que lo publicado
-# sea igual al código guardado; solo elimina si MODO es "eliminar".
-name: Eliminar sitio COOPSAMWAS
+# El sitio coopsamwas se eliminó de Cloudflare Pages el 23-dic-2026.
+# Este flujo solo comprueba que la dirección ya no responde.
+name: Comprobar retiro de COOPSAMWAS
 
 on:
   push:
     branches: [claude/project-thread-bhir6d]
     paths: ['.github/workflows/eliminar-coopsamwas.yml']
+  workflow_dispatch:
 
 jobs:
-  retirar:
+  comprobar:
     runs-on: ubuntu-latest
-    env:
-      TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      API: https://api.cloudflare.com/client/v4/accounts/f798ac7536f16723f6964f59a777f332/pages/projects/coopsamwas
-      SITIO: https://coopsamwas.pages.dev
-      MODO: eliminar
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: claude/project-thread-zklq5c
-      - name: Revisar proyecto y comparar con el código guardado
-        run: |
-          set -euo pipefail
-          curl -sf -H "Authorization: Bearer $TOKEN" "$API" | jq '.result | {name, domains, origen: .source.type, d1: .deployment_configs.production.d1_databases, kv: .deployment_configs.production.kv_namespaces, r2: .deployment_configs.production.r2_buckets, ultimo: .latest_deployment.created_on}'
-          cd coopsamwas
-          malos=0
-          while read -r f; do
-            case "$f" in _headers|README.md|404.html) continue;; esac
-            u="${f%index.html}"
-            curl -sfL "$SITIO/$u" -o /tmp/f || { echo "NO RESPONDE $f"; malos=1; continue; }
-            cmp -s /tmp/f "$f" || { echo "DISTINTO $f"; malos=1; }
-          done < <(find . -type f | sed 's#^\./##')
-          [ "$malos" = 0 ] && echo "TODO IGUAL"
-          exit $malos
-      - name: Eliminar
-        if: env.MODO == 'eliminar'
-        run: |
-          curl -s -X DELETE -H "Authorization: Bearer $TOKEN" "$API" | jq -e '.success, .errors' 
-          sleep 10
-          echo "Proyecto: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API")"
-          echo "Sitio: $(curl -s -o /dev/null -w '%{http_code}' "$SITIO/" || true)"
+      - run: |
+          S=https://coopsamwas.pages.dev
+          for i in $(seq 20); do
+            a=$(curl -s -o /dev/null -w '%{http_code}' "$S/" || true)
+            b=$(curl -s -o /dev/null -w '%{http_code}' "$S/contacto/" || true)
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$S/?v=$RANDOM" || true)
+            echo "RES $(date +%T) inicio=$a contacto=$b sin-cache=$c"
+            case "$a$b$c" in *200*) sleep 15;; *) exit 0;; esac
+          done
+          exit 1
