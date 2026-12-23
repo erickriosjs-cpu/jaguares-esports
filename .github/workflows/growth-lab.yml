@@ -1,0 +1,31 @@
+# Recupera (solo lectura) lo que Cloudflare entregue de growth-lab-uam. Sale cifrado: el repo es público.
+name: Growth Lab
+
+on:
+  push:
+    branches: [claude/project-thread-yqobhs]
+    paths: ['growth-lab/**', '.github/workflows/growth-lab.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node growth-lab/recuperar.mjs
+      - name: Cifrar y mostrar
+        run: |
+          tar czf salida.tgz -C salida .
+          openssl rand -hex 32 > clave.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in salida.tgz -out salida.enc -pass file:clave.txt
+          openssl pkeyutl -encrypt -pubin -inkey growth-lab/llave-publica.pem -in clave.txt -out clave.enc
+          echo "CLAVE_INICIO"; base64 -w0 clave.enc; echo; echo "CLAVE_FIN"
+          echo "DATOS_INICIO"; base64 -w4000 salida.enc; echo "DATOS_FIN"
+          rm -rf clave.txt salida salida.tgz
