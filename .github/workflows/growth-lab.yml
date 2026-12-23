@@ -1,31 +1,32 @@
-# Recupera (solo lectura) lo que Cloudflare entregue de growth-lab-uam. Sale cifrado: el repo es público.
-name: Growth Lab
+# Elimina el proyecto Pages growth-lab-uam (pedido y confirmado por el usuario el 23-dic-2026).
+name: Eliminar growth-lab-uam
 
 on:
   push:
     branches: [claude/project-thread-yqobhs]
-    paths: ['growth-lab/**', '.github/workflows/growth-lab.yml']
+    paths: ['.github/workflows/growth-lab.yml']
 
 permissions:
   contents: read
 
 jobs:
-  recuperar:
+  eliminar:
     runs-on: ubuntu-latest
     env:
-      CLOUDFLARE_ACCOUNT_ID: f798ac7536f16723f6964f59a777f332
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      API: https://api.cloudflare.com/client/v4/accounts/f798ac7536f16723f6964f59a777f332/pages/projects/growth-lab-uam
     steps:
-      - uses: actions/checkout@v4
-      - name: Leer
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: node growth-lab/recuperar.mjs
-      - name: Cifrar y mostrar
+      - name: Eliminar
         run: |
-          tar czf salida.tgz -C salida .
-          openssl rand -hex 32 > clave.txt
-          openssl enc -aes-256-cbc -pbkdf2 -salt -in salida.tgz -out salida.enc -pass file:clave.txt
-          openssl pkeyutl -encrypt -pubin -inkey growth-lab/llave-publica.pem -in clave.txt -out clave.enc
-          echo "CLAVE_INICIO"; base64 -w0 clave.enc; echo; echo "CLAVE_FIN"
-          echo "DATOS_INICIO"; base64 -w4000 salida.enc; echo "DATOS_FIN"
-          rm -rf clave.txt salida salida.tgz
+          curl -s -X DELETE -H "Authorization: Bearer $CF_TOKEN" "$API" | jq -c '{borrado: .success, errors}'
+          curl -s -H "Authorization: Bearer $CF_TOKEN" "$API" | jq -c '{existe_aun: .success, errors}'
+      - name: Comprobar la dirección
+        run: |
+          S=https://growth-lab-uam.pages.dev
+          for i in $(seq 12); do
+            a=$(curl -s -o /dev/null -w '%{http_code}' "$S/" || true)
+            b=$(curl -s -o /dev/null -w '%{http_code}' "$S/tablero?v=$RANDOM" || true)
+            echo "RES inicio=$a tablero=$b"
+            case "$a$b" in *200*) sleep 10;; *) exit 0;; esac
+          done
+          exit 1
